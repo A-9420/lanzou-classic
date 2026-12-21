@@ -1,0 +1,36 @@
+{
+  "project": "LanzouClassic",
+  "version": "v4.0.0",
+  "versionCode": 19,
+  "package": "com.vmb.lanzou",
+  "uploadedAt": "2026-12-21T15:27:00+08:00",
+  "files": [
+    {
+      "name": "LanzouClassic-4.0.0.apk",
+      "size": 255120,
+      "sha256": "336499d9ecb062d14aae79d52ebd2b62ec960ff66c928f097e1e9fe6e176a1b8",
+      "lanzou": {"url": "https://wwbmq.lanzouv.com/icPK24kea77i", "password": "hi7e"}
+    },
+    {
+      "name": "LanzouClassic-4.0.0-src.zip",
+      "size": 123775,
+      "sha256": "b1078986501e7d8bd4b34d86ca4c5633c5507b48347fa8603c258f9df3191bca",
+      "lanzou": {"url": "https://wwbmq.lanzouv.com/izcTL4kea78j", "password": "8o9b"}
+    },
+    {
+      "name": "update-4.0.0.txt",
+      "localName": "update.json",
+      "size": 1382,
+      "sha256": "a686335344cba2a40454808039f1a4d15e861c62f0ef599cf25093c54ed8111a",
+      "lanzou": {"url": "https://wwbmq.lanzouv.com/i9rNb4kea7ab", "password": "f6k1"}
+    },
+    {
+      "name": "VERIFY-LanzouClassic-4.0.0.txt",
+      "localName": "VERIFY-LanzouClassic-4.0.0.md",
+      "size": 5000,
+      "sha256": "2443177bfb75034dc5271b1e3e58d1587a7702e495355148ea784f1312016920",
+      "lanzou": {"url": "https://wwbmq.lanzouv.com/ihZvL4kea7bc", "password": "c14n"}
+    }
+  ],
+  "note": "蓝奏云不支持 json / md 后缀，同两份文件在网盘内改名为 .txt 上传，内容与哈希与本地源文件一致。"
+}
