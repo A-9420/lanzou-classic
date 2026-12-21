@@ -1,0 +1,40 @@
+{
+  "app": "蓝奏云经典版",
+  "versionName": "4.1.1",
+  "versionCode": 21,
+  "package": "com.vmb.lanzou",
+  "releaseDate": "2026-12-21",
+  "android": {
+    "file": "LanzouClassic-4.1.1.apk",
+    "size": 255120,
+    "sha256": "69a174719d2664b1304f77cfcb3c3b4dfdc31b10b8ab41b4a9d4e3f7a71151dd",
+    "url": "https://aka.doubaocdn.com/s/uJYIs8WadO"
+  },
+  "pc": {
+    "file": "LanzouClassic-PC-4.1.1.zip",
+    "jar": "LanzouClassic-PC-4.1.1.jar",
+    "jarSize": 79631,
+    "jarSha256": "23dcec196ac8d1dfa3890a571a68869ace76f023ffd05aab5b126a4e06774e14",
+    "zipSize": 77389,
+    "zipSha256": "ea49bf063a661b4660982077f25d33eff02d2f1b6c0a4a40dbce7f7550b3c70b",
+    "url": "https://aka.doubaocdn.com/s/dURYiEPhnT",
+    "runtime": "安装目录 runtime\\ 内附 Temurin 21 JRE"
+  },
+  "source": {
+    "file": "LanzouClassic-4.1.1-src.zip",
+    "size": 192504,
+    "sha256": "6b1cf2ce9fe40778843dccb6ffd5a29c1534d11e142cce3a0b2f41c57b723992",
+    "url": "https://aka.doubaocdn.com/s/cw2PoAHvln"
+  },
+  "verify": "https://aka.doubaocdn.com/s/3yev3aIZ4i",
+  "update": "https://aka.doubaocdn.com/s/tdscnRKDTA",
+  "lanzou": {
+    "folder": "LanzouClassic/v4.1.1",
+    "apk": { "url": "https://wwbmq.lanzouv.com/ijNku4ked3vg", "pwd": "gc1u" },
+    "pc": { "url": "https://wwbmq.lanzouv.com/iavbN4ked3xi", "pwd": "c9ix" },
+    "source": { "url": "https://wwbmq.lanzouv.com/i2fhx4ked3za", "pwd": "d7m6" },
+    "verify": { "url": "https://wwbmq.lanzouv.com/iVKfS4ked42d", "pwd": "3as1" },
+    "update": { "url": "https://wwbmq.lanzouv.com/iwVKI4ked41c", "pwd": "aa2r" }
+  },
+  "signerSha256": "961ac9d934239f9f37e7d1e995287f35897bb2eec80c69db42d0ba382441262c"
+}
