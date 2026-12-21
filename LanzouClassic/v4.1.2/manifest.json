@@ -1,0 +1,36 @@
+{
+  "app": "蓝奏云经典版",
+  "versionName": "4.1.2",
+  "versionCode": 22,
+  "package": "com.vmb.lanzou",
+  "releaseDate": "2026-12-21",
+  "android": {
+    "file": "LanzouClassic-4.1.2.apk",
+    "size": 255120,
+    "sha256": "54321814be53fc04852a9e415ade1bb311bd59e2f41641a8020f993daf932937",
+    "url": "https://aka.doubaocdn.com/s/D2oDgaO2yG"
+  },
+  "pc": {
+    "file": "LanzouClassic-PC-4.1.2.zip",
+    "jar": "LanzouClassic-PC-4.1.2.jar",
+    "jarSize": 92053,
+    "jarSha256": "911703e98effd0c13cff1baa0d797c8f2e55379bed70c13de7b3f08d7711348a",
+    "zipSize": 90075,
+    "zipSha256": "77f0925ea5df701bb36585dbefa588721306970e6c47f9779aacdb255270806a",
+    "url": "https://aka.doubaocdn.com/s/Q8danxSm2Q",
+    "runtime": "安装目录 runtime\\ 内附 Temurin 21 JRE"
+  },
+  "source": {
+    "file": "LanzouClassic-4.1.2-src.zip",
+    "size": 201767,
+    "sha256": "53e66a21cc5321d7c3a93f3c47e1660ede046f73a325b050794e31cda7785133",
+    "url": "https://aka.doubaocdn.com/s/6n3O2vxtgU"
+  },
+  "verify": "https://aka.doubaocdn.com/s/s4XAVFehtr",
+  "update": "https://aka.doubaocdn.com/s/jwFzuhM900",
+  "lanzou": {
+    "folder": "LanzouClassic/v4.1.2",
+    "status": "待补传：本轮浏览器会话失效，登录页需要密码，接管提示被跳过"
+  },
+  "signerSha256": "961ac9d934239f9f37e7d1e995287f35897bb2eec80c69db42d0ba382441262c"
+}
