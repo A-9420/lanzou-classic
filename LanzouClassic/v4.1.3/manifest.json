@@ -1,0 +1,17 @@
+{
+  "versionName": "4.1.3",
+  "versionCode": 23,
+  "size": 255120,
+  "sha256": "d48fb3387174dabd947c3e37ad6f65f76f59eef3c53d68ed93669d3c1c97bbd6",
+  "url": "https://aka.doubaocdn.com/s/Uny99H2nFa",
+  "source": { "url": "https://aka.doubaocdn.com/s/UNX2oalV8X", "size": 202019 },
+  "lanzou": { "folderId": "14415416", "dir": "LanzouClassic/v4.1.3" },
+  "changelog": [
+    "工具栏加「进入文件夹」按钮：选中文件夹点一下就进，不再只能靠双击",
+    "文件列表支持键盘：选中文件夹按回车直接进入（也给自动化留一条稳的路）",
+    "真机首次打通子目录：根目录 → LanzouClassic → v4.1.3，面包屑与层级正确",
+    "真机新建目录、进入目录成功，随后用程序本身把 4.1.3 的产物上传到该目录",
+    "上一版的六项文件操作与右键菜单保持不变",
+    "测试仍为双端 141 项全过"
+  ]
+}
