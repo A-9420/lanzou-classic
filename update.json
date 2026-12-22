@@ -1,41 +1,37 @@
 {
  "app": "蓝奏云经典版",
  "package": "com.vmb.lanzou",
- "versionName": "5.0.6",
- "versionCode": 37,
+ "versionName": "5.0.7",
+ "versionCode": 38,
  "minSdk": 24,
  "targetSdk": 34,
  "size": 271504,
- "sha256": "ce69c9f07d458f18e5ff8753654d063f6bde02614f803b204c0f9ae54e404ff3",
+ "sha256": "847439a7828f88d4c339165367799cee91231031072c1c324c6c00e304b1764d",
  "signerSha256": "961ac9d934239f9f37e7d1e995287f35897bb2eec80c69db42d0ba382441262c",
  "minInstalledVersionCode": 1,
  "changelog": [
-  "本版修一个真机上的硬 bug：杀掉进程后每次都要重新登录。双端同版 5.0.6（安卓 versionCode 37）",
-  "根因是装配顺序。5.0.0 给 cookie 加了 Keystore 加密，磁盘上是 v1: 密文；而冷启动进的是登录页 LoginActivity，那里没装解密钩子就直接 new LanzouApi，Http 读罐子时看到「密文 + 没钩子」就当解不开——既读不出登录态，还把 staleLoad 置真让之后所有 saveCookies 一律不写盘。所以你登录完划掉，会话根本没存下来，下次照样要密码",
-  "修法一：新增 App（Application）在进程入口装钩子，登录页 / 主界面 / 传输前台服务 / 外部分享打开，任何入口都先装；LoginActivity 里再装一次做双保险",
-  "修法二：Http.onCodecReady() —— 钩子装好后让已存在的单例重读一次罐子并放开 staleLoad，顺序再写错也能自愈，不用等重启",
-  "修法三：登录态全部改同步落盘（commit）。原来是 apply 异步写，用户登录完立刻划掉进程，这一次写入就丢了",
-  "修法四：密文解不开时不再把密文原样往外递（那会让上层 JSON 解析永远失败），改为返回空并清掉坏罐，下次登录干净落盘",
-  "修法五：登录页把「会话过期」和「没网」分开说。以前两种情况都静默停在登录页，用户完全不知道为什么",
-  "顺带按你的意思把弹窗菜单项都穿上胶囊：原来「切换账号 / 保存当前账号凭据 / 添加登录其他账号 / 移除本机账号」只有一行文字加分隔线，跟底部的「取消」胶囊不是一个语言；现在每行 46dp 高、圆角 23dp、1px 亮描边、按下有反馈，行距 8dp",
-  "电脑版同步 5.0.6：Pc.VERSION 5.0.6、exe FileVersion 5.0.6.0；覆盖安装实测 ExitCode=0，标题「蓝奏云经典版 · 电脑版 5.0.6」，三个文件夹登录态保留",
-  "全量断言 300 条全绿，其中新增 CredTest 26 条源码守卫，把这次的坑钉死：App 必须挂 Manifest、装钩子必须早于 new LanzouApi、saveCookies 不许再出现 apply、openCookie 与 decrypt 的解不开分支不许返回密文、登录页必须用 hasLoginCode 区分原因"
+  "5.0.7：弹窗长列表能滚了。11 项菜单改成每行一颗独立胶囊后总高约 586dp，而面板是从底部往上长、内容多高就多高，在你这台 424×933dp 的屏上会把「关于」和底部「取消」顶出屏幕，既看不到也关不掉。现在只有中间列表滚动（392dp 封顶），标题和「取消」固定在原位。信息面板的「标签：值」行同样处理",
+  "5.0.7：安卓 versionCode 38，电脑版 5.0.7 / exe 5.0.7.0；断言 304 条全绿，新增 4 条守卫（actions 列表必须走 scroller、不许再把裸列表塞进面板）",
+  "5.0.6：修「杀掉进程后每次都要重新登录」。根因是装配顺序——5.0.0 给 cookie 加了 Keystore 加密，磁盘上是 v1: 密文，而冷启动进的登录页没装解密钩子就创建 API，读罐子看到「密文 + 没钩子」就当解不开：既读不出登录态，又把 staleLoad 置真让之后所有保存一律跳过，于是登录完划掉根本没存下来。现在由 Application 在进程入口装钩子，登录页/主界面/前台服务/外部分享各入口都补一次，钩子就绪后自动重读罐子自愈",
+  "5.0.6：登录态全部改同步落盘（commit），原来 apply 异步写，登录完立刻划掉就丢；密文解不开时返回空串并清掉坏罐，不再把密文原样往上递；登录页把「会话过期」和「没网」分开提示。注意：盘上若留着坏罐，装完会要求登录最后一次，之后不再丢",
+  "5.0.6：弹窗里的菜单项全部穿胶囊——每行 46dp 高、圆角 23dp、1px 亮描边、按下有反馈、行距 8dp，跟底部「取消」同一套语言",
+  "5.0.5：检查更新弹窗改用信息面板骨架（18sp 标题 + 「标签：值」行 + 灰色按钮），来源显示人话（GitHub API（实时）/ jsDelivr 镜像（有缓存）），字节转 KB/MB，同版本时实时源顶掉镜像"
  ],
  "installNote": "安卓安装前请先卸载旧版并清除数据（设置→应用→蓝奏云经典版→卸载并清除数据），再装新包；覆盖安装需签名一致，本版签名与历版相同可直接覆盖。电脑版覆盖安装前请先退出正在运行的电脑版（结束 javaw.exe），否则安装器会以「已取消」退出。两端都能在应用内完成更新，不需要手动下载",
- "url": "https://aka.doubaocdn.com/s/3GpvouRK63",
+ "url": "https://aka.doubaocdn.com/s/L3mCAKgOe9",
  "source": {
-  "url": "https://aka.doubaocdn.com/s/Q2AxFwMXyV",
-  "size": 282354,
-  "sha256": "6fd4b5cc8698e3611d0ea1a512e2f703023700f59c98da3d104388acf80689a0"
+  "url": "https://aka.doubaocdn.com/s/m7bqdZGl3Y",
+  "size": 279344,
+  "sha256": "7784e721d25968c16d48ab467c31ecc7718e725a4a2ec26164aa8b0c163bfb93"
  },
  "pc": {
-  "versionName": "5.0.6",
-  "package": "LanzouClassic-PC-5.0.6.zip",
-  "jar": "LanzouClassic-PC-5.0.6.jar",
-  "jarSize": 294654,
-  "jarSha256": "584cabb6a16a182d77e4ba52a019c2901eecbfc440a0dad723d725510b6fc648",
-  "zipSize": 319867,
-  "zipSha256": "627e0fab94b340f7049f527e6a901b5b19bf79f822f201494481d9b00fd3e888",
+  "versionName": "5.0.7",
+  "package": "LanzouClassic-PC-5.0.7.zip",
+  "jar": "LanzouClassic-PC-5.0.7.jar",
+  "jarSize": 294653,
+  "jarSha256": "1f5693139e8ae19dcffc3d7761a384978e47230724a5048799b5abb07a61d9f3",
+  "zipSize": 319793,
+  "zipSha256": "83dc70fd5e0a0fb7b627d68ef8df51313b342302cc67602ddf8145e3d2e3d15a",
   "update": {
    "mode": "in-app",
    "note": "点右上「具」→「检查更新」即在应用内下载、校验、替换、重启，不打开浏览器；安卓端同一条链路（下载→sha256→系统安装器）。8 源按完成顺序并行取最高版本，GitHub Contents API 为唯一实时源（镜像有缓存，只兜底）；版本相同时优先采信实时源，所以界面上的「清单来源」不会被镜像顶掉",
@@ -52,57 +48,57 @@
    "log": "%USERPROFILE%\\.lanzouclassic-pc\\update.log"
   },
   "run": "解压后双击 LanzouClassic.exe（图标已内嵌；已在跑时只切前台不开第二实例）。要自带运行环境请用 Setup 安装器",
-  "url": "https://aka.doubaocdn.com/s/EOTbMQkyfv",
+  "url": "https://aka.doubaocdn.com/s/TiUYcyorct",
   "exe": "LanzouClassic.exe",
   "exeSize": 378368,
-  "exeSha256": "d6be486d4b14af346b88206d707a1ed7e4aa9ac2c2acf615ee915684efcec4f8",
+  "exeSha256": "de58e92a304e63a0ecd75b7d5e6fa27b1de78069a00ca506a61f6437502d40cf",
   "ico": "LanzouClassic.ico",
   "icoSize": 370070,
-  "exeUrl": "https://aka.doubaocdn.com/s/XxmUIkpmGr",
-  "setup": "LanzouClassic-Setup-5.0.6.exe",
-  "setupSize": 86584333,
-  "setupSha256": "ff9b63de11dae76f40fb4bd6d3c61cbf150cacc910992a664a2e6469fac45dd2",
-  "setupUrl": "https://aka.doubaocdn.com/s/05XCrPezVR",
+  "exeUrl": "https://aka.doubaocdn.com/s/4BZ7jRVzt1",
+  "setup": "LanzouClassic-Setup-5.0.7.exe",
+  "setupSize": 86571943,
+  "setupSha256": "40facb4c18195a86e10ea13e11adb6c2d50dcb77108af7a13310b5fe9d5cc4dd",
+  "setupUrl": "https://aka.doubaocdn.com/s/6rbMN7sPkq",
   "runtime": "精简 JRE 156MB（完整 JBR 476MB 去掉 jcef 内核与开发工具），装完即用，不需要另装 Java",
   "icoUrl": "https://aka.doubaocdn.com/s/0PxKfivUN9"
  },
  "lanzou": {
-  "dir": "v5.0.6",
-  "folderId": 14419370,
-  "folderUrl": "https://wwbmq.lanzouv.com/b01bjyq7pa",
-  "folderPwd": "c0ww",
+  "dir": "v5.0.7",
+  "folderId": 14419443,
+  "folderUrl": "https://wwbmq.lanzouv.com/b01bjyq9qd",
+  "folderPwd": "5zxc",
   "files": {
    "apk": {
-    "id": 338498242,
-    "url": "https://wwbmq.lanzouv.com/iMXzV4ki5vxc",
-    "pwd": "i1pk"
+    "id": 338501107,
+    "url": "https://wwbmq.lanzouv.com/irkXi4ki83ih",
+    "pwd": "6b3y"
    },
    "pcZip": {
-    "id": 338498247,
-    "url": "https://wwbmq.lanzouv.com/izHiT4ki5w2h",
-    "pwd": "6xw8"
+    "id": 338501108,
+    "url": "https://wwbmq.lanzouv.com/i7pWn4ki83ji",
+    "pwd": "7j2y"
    },
    "pcJar": {
-    "id": 338498248,
-    "url": "https://wwbmq.lanzouv.com/iv7oO4ki5w3i",
-    "pwd": "2p4j"
+    "id": 338501109,
+    "url": "https://wwbmq.lanzouv.com/iiJig4ki83kj",
+    "pwd": "9trb"
    },
    "pcSetup": {
-    "id": 338498268,
-    "url": "https://wwbmq.lanzouv.com/i0Jy24ki5wni",
-    "pwd": "2yv3"
+    "id": 338501121,
+    "url": "https://wwbmq.lanzouv.com/iKF7f4ki83wb",
+    "pwd": "cdmj"
    },
    "source": {
-    "id": 338498422,
-    "url": "https://wwbmq.lanzouv.com/id9HD4ki60xc",
-    "pwd": "ckfc"
+    "id": 338501141,
+    "url": "https://wwbmq.lanzouv.com/iEa1k4ki84gb",
+    "pwd": "7axv"
    },
    "verify": {
-    "id": 338498425,
-    "url": "https://wwbmq.lanzouv.com/izbYb4ki610f",
-    "pwd": "3pur"
+    "id": 338501143,
+    "url": "https://wwbmq.lanzouv.com/ith6s4ki84id",
+    "pwd": "hwci"
    }
   }
  },
- "verifyUrl": "https://aka.doubaocdn.com/s/ifaTIQZmjt"
+ "verifyUrl": "https://aka.doubaocdn.com/s/VBrcvrbCKz"
 }
