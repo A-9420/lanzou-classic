@@ -1,42 +1,41 @@
 {
  "app": "蓝奏云经典版",
  "package": "com.vmb.lanzou",
- "versionName": "5.0.5",
- "versionCode": 36,
+ "versionName": "5.0.6",
+ "versionCode": 37,
  "minSdk": 24,
  "targetSdk": 34,
  "size": 271504,
- "sha256": "dffcd1f870e89eaf95c644e89f204fb02897b60dff8ef25f1051c8ce85dc8445",
+ "sha256": "ce69c9f07d458f18e5ff8753654d063f6bde02614f803b204c0f9ae54e404ff3",
  "signerSha256": "961ac9d934239f9f37e7d1e995287f35897bb2eec80c69db42d0ba382441262c",
  "minInstalledVersionCode": 1,
  "changelog": [
-  "本版只做两件事：把「检查更新」的弹窗视觉跟 App 现有卡片统一；再让「已是最新」这句结论优先落在实时源上。双端同版 5.0.5（安卓 versionCode 36）",
-  "安卓的检查更新原来用的是老式单按钮弹窗：一段小字里塞版本号、来源域名、提示，底部「知道了」还渲染成紫渐变铺满整行，和账号切换、九项菜单那套「标题 + 单行副标题 + 标签值行 + 底部灰按钮」完全不是一个语言。本版全部改成同一套骨架",
-  "GlassDialog 新增 info / infoActions / fillInfo：18sp 标题、12.5sp 单行副标题（超长省略）、每行左「标签」右「值」带 1px 分隔线且不可点、底部 46dp 灰按钮；infoActions 版是「灰按钮 + 主渐变按钮」双键（立即更新 / 以后再说）",
-  "更新弹窗不再甩域名：UpdateList.label 把源翻译成人话——GitHub API（实时）/ GitHub 原始地址 / jsDelivr 镜像（有缓存）/ gh-proxy 镜像（有缓存）",
-  "安装包大小也讲人话：UpdateList.size 输出 265 KB / 1.5 MB，未知就说未知，不再露原始字节数",
-  "四个分支全部重做：连不上（当前版本 / 各路更新源都试过了 / 提示）、清单格式不对、发现新版本（安装包大小 / 清单来源 / 更新方式）、已是最新（当前版本 / 清单来源 / 更新方式 / 提示）；下载后校验失败、拉不起安装器也改成同一套",
-  "新增 UpdateList.better：版本更高才换结论，版本相同时让实时源顶掉镜像。此前同版本先到者胜，真机上 api.github.com 慢一点，界面就会把「已是最新」记在带缓存的镜像头上；现在只要 API 在 8 秒窗口内答话，来源一定显示 GitHub API（实时）",
-  "电脑版同步：describe() 用同一套 label / isLive，非实时源会补一句「这次没通实时源，结论取自镜像，可能滞后；网络恢复后再点一次可核对」",
-  "安卓 Manifest 升 36/5.0.5，签名证书不变（SHA-1 3bbc4b30…）；电脑版 Pc.VERSION 5.0.5，exe FileVersion 5.0.5.0",
-  "电脑版覆盖安装实测：清空旧目录 → Setup 静默安装 ExitCode=0 → exe 5.0.5.0 → 启动标题「蓝奏云经典版 · 电脑版 5.0.5」，三个文件夹登录态保留",
-  "全量断言 274 条全绿（UpdTest 40 条，新增 label 域名翻译、size 人类可读、better 同版本实时源优先共 11 条）"
+  "本版修一个真机上的硬 bug：杀掉进程后每次都要重新登录。双端同版 5.0.6（安卓 versionCode 37）",
+  "根因是装配顺序。5.0.0 给 cookie 加了 Keystore 加密，磁盘上是 v1: 密文；而冷启动进的是登录页 LoginActivity，那里没装解密钩子就直接 new LanzouApi，Http 读罐子时看到「密文 + 没钩子」就当解不开——既读不出登录态，还把 staleLoad 置真让之后所有 saveCookies 一律不写盘。所以你登录完划掉，会话根本没存下来，下次照样要密码",
+  "修法一：新增 App（Application）在进程入口装钩子，登录页 / 主界面 / 传输前台服务 / 外部分享打开，任何入口都先装；LoginActivity 里再装一次做双保险",
+  "修法二：Http.onCodecReady() —— 钩子装好后让已存在的单例重读一次罐子并放开 staleLoad，顺序再写错也能自愈，不用等重启",
+  "修法三：登录态全部改同步落盘（commit）。原来是 apply 异步写，用户登录完立刻划掉进程，这一次写入就丢了",
+  "修法四：密文解不开时不再把密文原样往外递（那会让上层 JSON 解析永远失败），改为返回空并清掉坏罐，下次登录干净落盘",
+  "修法五：登录页把「会话过期」和「没网」分开说。以前两种情况都静默停在登录页，用户完全不知道为什么",
+  "顺带按你的意思把弹窗菜单项都穿上胶囊：原来「切换账号 / 保存当前账号凭据 / 添加登录其他账号 / 移除本机账号」只有一行文字加分隔线，跟底部的「取消」胶囊不是一个语言；现在每行 46dp 高、圆角 23dp、1px 亮描边、按下有反馈，行距 8dp",
+  "电脑版同步 5.0.6：Pc.VERSION 5.0.6、exe FileVersion 5.0.6.0；覆盖安装实测 ExitCode=0，标题「蓝奏云经典版 · 电脑版 5.0.6」，三个文件夹登录态保留",
+  "全量断言 300 条全绿，其中新增 CredTest 26 条源码守卫，把这次的坑钉死：App 必须挂 Manifest、装钩子必须早于 new LanzouApi、saveCookies 不许再出现 apply、openCookie 与 decrypt 的解不开分支不许返回密文、登录页必须用 hasLoginCode 区分原因"
  ],
  "installNote": "安卓安装前请先卸载旧版并清除数据（设置→应用→蓝奏云经典版→卸载并清除数据），再装新包；覆盖安装需签名一致，本版签名与历版相同可直接覆盖。电脑版覆盖安装前请先退出正在运行的电脑版（结束 javaw.exe），否则安装器会以「已取消」退出。两端都能在应用内完成更新，不需要手动下载",
- "url": "https://aka.doubaocdn.com/s/rP61oC3YAL",
+ "url": "https://aka.doubaocdn.com/s/3GpvouRK63",
  "source": {
-  "url": "https://aka.doubaocdn.com/s/SNFI2qzjO5",
-  "size": 292229,
-  "sha256": "db0d126803b514916968f73b9f546d9c7fcc18230ab8660b2c142ac6d12030b5"
+  "url": "https://aka.doubaocdn.com/s/Q2AxFwMXyV",
+  "size": 282354,
+  "sha256": "6fd4b5cc8698e3611d0ea1a512e2f703023700f59c98da3d104388acf80689a0"
  },
  "pc": {
-  "versionName": "5.0.5",
-  "package": "LanzouClassic-PC-5.0.5.zip",
-  "jar": "LanzouClassic-PC-5.0.5.jar",
-  "jarSize": 294348,
-  "jarSha256": "ed929cf039921522bf9677a5dc511eb68a4380024d9ff0fc6f1272047a434e8d",
-  "zipSize": 319482,
-  "zipSha256": "a99d1aa0855e92440d2ac7973bb569d32276b0edf49b456783a6e11cc27244d0",
+  "versionName": "5.0.6",
+  "package": "LanzouClassic-PC-5.0.6.zip",
+  "jar": "LanzouClassic-PC-5.0.6.jar",
+  "jarSize": 294654,
+  "jarSha256": "584cabb6a16a182d77e4ba52a019c2901eecbfc440a0dad723d725510b6fc648",
+  "zipSize": 319867,
+  "zipSha256": "627e0fab94b340f7049f527e6a901b5b19bf79f822f201494481d9b00fd3e888",
   "update": {
    "mode": "in-app",
    "note": "点右上「具」→「检查更新」即在应用内下载、校验、替换、重启，不打开浏览器；安卓端同一条链路（下载→sha256→系统安装器）。8 源按完成顺序并行取最高版本，GitHub Contents API 为唯一实时源（镜像有缓存，只兜底）；版本相同时优先采信实时源，所以界面上的「清单来源」不会被镜像顶掉",
@@ -53,57 +52,57 @@
    "log": "%USERPROFILE%\\.lanzouclassic-pc\\update.log"
   },
   "run": "解压后双击 LanzouClassic.exe（图标已内嵌；已在跑时只切前台不开第二实例）。要自带运行环境请用 Setup 安装器",
-  "url": "https://aka.doubaocdn.com/s/02SqC3SL2S",
+  "url": "https://aka.doubaocdn.com/s/EOTbMQkyfv",
   "exe": "LanzouClassic.exe",
   "exeSize": 378368,
-  "exeSha256": "197aa36169457b37d007ac987c6379d482b3938d8ee494c5e4d65ad3bc62eec5",
+  "exeSha256": "d6be486d4b14af346b88206d707a1ed7e4aa9ac2c2acf615ee915684efcec4f8",
   "ico": "LanzouClassic.ico",
   "icoSize": 370070,
-  "exeUrl": "https://aka.doubaocdn.com/s/QzHbdeITij",
-  "setup": "LanzouClassic-Setup-5.0.5.exe",
-  "setupSize": 86588136,
-  "setupSha256": "52537094e0362e148069923d4495686f9d0ff33d8c0e4e413b4d09847319c4f0",
-  "setupUrl": "https://aka.doubaocdn.com/s/DfAlZ4ENZz",
+  "exeUrl": "https://aka.doubaocdn.com/s/XxmUIkpmGr",
+  "setup": "LanzouClassic-Setup-5.0.6.exe",
+  "setupSize": 86584333,
+  "setupSha256": "ff9b63de11dae76f40fb4bd6d3c61cbf150cacc910992a664a2e6469fac45dd2",
+  "setupUrl": "https://aka.doubaocdn.com/s/05XCrPezVR",
   "runtime": "精简 JRE 156MB（完整 JBR 476MB 去掉 jcef 内核与开发工具），装完即用，不需要另装 Java",
   "icoUrl": "https://aka.doubaocdn.com/s/0PxKfivUN9"
  },
  "lanzou": {
-  "dir": "LanzouClassic/v5.0.5",
-  "folderId": "14419272",
-  "folderUrl": "https://wwbmq.lanzouv.com/b01bjyq4zc",
-  "folderPwd": "16x4",
+  "dir": "v5.0.6",
+  "folderId": 14419370,
+  "folderUrl": "https://wwbmq.lanzouv.com/b01bjyq7pa",
+  "folderPwd": "c0ww",
   "files": {
    "apk": {
-    "id": "338495718",
-    "url": "https://wwbmq.lanzouv.com/iosQL4ki3xti",
-    "pwd": "eg7k"
+    "id": 338498242,
+    "url": "https://wwbmq.lanzouv.com/iMXzV4ki5vxc",
+    "pwd": "i1pk"
    },
    "pcZip": {
-    "id": "338495721",
-    "url": "https://wwbmq.lanzouv.com/iJESX4ki3xwb",
-    "pwd": "1mac"
+    "id": 338498247,
+    "url": "https://wwbmq.lanzouv.com/izHiT4ki5w2h",
+    "pwd": "6xw8"
    },
    "pcJar": {
-    "id": "338495726",
-    "url": "https://wwbmq.lanzouv.com/iyWQb4ki3y1g",
-    "pwd": "dtfu"
-   },
-   "source": {
-    "id": "338495891",
-    "url": "https://wwbmq.lanzouv.com/iWgad4ki42mb",
-    "pwd": "exzx"
-   },
-   "verify": {
-    "id": "338495892",
-    "url": "https://wwbmq.lanzouv.com/ikzjy4ki42nc",
-    "pwd": "baaq"
+    "id": 338498248,
+    "url": "https://wwbmq.lanzouv.com/iv7oO4ki5w3i",
+    "pwd": "2p4j"
    },
    "pcSetup": {
-    "id": "338495752",
-    "url": "https://wwbmq.lanzouv.com/ieVqe4ki3yrc",
-    "pwd": "35gs"
+    "id": 338498268,
+    "url": "https://wwbmq.lanzouv.com/i0Jy24ki5wni",
+    "pwd": "2yv3"
+   },
+   "source": {
+    "id": 338498422,
+    "url": "https://wwbmq.lanzouv.com/id9HD4ki60xc",
+    "pwd": "ckfc"
+   },
+   "verify": {
+    "id": 338498425,
+    "url": "https://wwbmq.lanzouv.com/izbYb4ki610f",
+    "pwd": "3pur"
    }
   }
  },
- "verifyUrl": "https://aka.doubaocdn.com/s/0GTJzTtyLm"
+ "verifyUrl": "https://aka.doubaocdn.com/s/ifaTIQZmjt"
 }
