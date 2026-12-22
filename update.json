@@ -1,95 +1,76 @@
 {
   "app": "蓝奏云经典版",
   "package": "com.vmb.lanzou",
-  "versionName": "4.6.0",
-  "versionCode": 30,
+  "versionName": "5.0.0",
+  "versionCode": 31,
   "minSdk": 24,
   "targetSdk": 34,
-  "size": 259216,
-  "sha256": "a401f87f62b211672579602fe3ce308c7ba5dedb9f7159d68c781442a30a639d",
+  "size": 263312,
+  "sha256": "abf947d193cd7b3bdb7f06a3cfa0ce0bb80a388f318dbbfd7c9d1f6ec9c1782c",
   "signerSha256": "961ac9d934239f9f37e7d1e995287f35897bb2eec80c69db42d0ba382441262c",
   "minInstalledVersionCode": 1,
   "changelog": [
-    "上传加了落地校验：接口说成功还要回读目录确认文件真在，不在就当失败重试（双端）",
-    "上传失败重试从 1 次提到 3 次，退避 1.2s / 2.4s，每次重开输入流从零重传（双端）",
-    "遇到 429/503 不再硬撞：按服务器 Retry-After 等，没给就 1s→2s→4s→8s 退避，封顶 15s（双端共享层）",
-    "电脑版支持应用内自更新：比对版本→下载 zip→sha256 校验→解压→替换 jar/exe→自动重启（电脑端）",
-    "电脑版改网格分段渲染，1500 文件的大目录不再一次建 1500 个卡片（电脑端）",
-    "全局搜索增强：每个文件夹翻完所有页（原来只看第一页），上限提到 400 夹 / 1000 命中，双击命中项直接跳进它所在文件夹并定位到文件（电脑端）",
-    "账号与切换加「删除已保存的账号」，只清本机登录态不动网盘文件（电脑端）",
-    "托盘菜单补齐：检查更新 / 打开下载目录 / 关于（电脑端）",
-    "exe 工程化：文件属性带版本号与产品名、DPI 感知清单（permonitorv2）、单实例 Mutex、/optimize 编译（电脑端）",
-    "新增 Inno Setup 安装器：双击装到 Program Files，自带精简 runtime，有卸载入口与开机自启开关（电脑端）",
-    "构建工程化：共享类清单外置 shared-files.txt、一键 build-all.sh（出双端包＋跑 162 条断言）、新增限流退避测试用例",
-    "安卓 versionCode 30 / 4.6.0"
+    "一次到位：原 4.7/4.8/4.9/5.0 四个版本合并成一个 5.0.0 交付（versionCode 31）",
+    "分段并行下载：先探文件大小，≥3MB 按 2~4 段并发抓取，进度合并显示；服务端不认 Range 自动回退单流（双端）",
+    "秒传：本地 sha256 账本，命中且云端文件还在就直接完成，不再重复上传（双端）",
+    "多账号并行：每个账号独立会话独立 cookie 罐，上传时自动挑最空闲账号（电脑端）",
+    "文件夹镜像同步：递归 6 层、name+size 比对、冲突先做副本再上传、执行前预演（电脑端）",
+    "批量重命名：前缀+序号+位数+查找替换+保留扩展名，预演重名/无变化/非法字符（电脑端）",
+    "局域网互传：手机浏览器扫 6 位配对码直接上传/下载，下载限本目录防路径穿越（电脑端）",
+    "凭据加密：AES-256-GCM + 独立 key.bin，老明文启动时自动迁移；安卓走 AndroidKeyStore（双端）",
+    "诊断包：一键导出 diag-时间戳.zip（系统信息/请求摘要/传输队列/崩溃日志/账号目录，不含 cookie）（电脑端）",
+    "请求日志：内存 200 条环形缓冲，脱敏后可在设置里看最近请求（双端共享层）",
+    "回收站策略：超 100 项或 1GB 提醒，确认后一键清空（蓝奏云不返回删除时间，做不了按天清）（电脑端）",
+    "启动自动续传：最多自动续 3 条中断的下载，可在设置关掉（电脑端）",
+    "目录缓存：30 秒内重复进入同一文件夹秒开，同时后台刷新（电脑端）",
+    "失败归因分五类（网络/登录态/空间/风控/服务端/本机/其他），出错直接给可操作提示（电脑端）",
+    "工程化：共享类真单源（不再复制副本）、build-all.sh 一键出双端包并跑 200 条断言（工程）",
+    "修复：5.0.0 首启后重启变未登录（凭据加密钩子装配晚于 Api 创建，空罐被写回）",
+    "安卓 versionCode 31 / 5.0.0"
   ],
   "installNote": "安卓安装前请先卸载旧版并清除数据；电脑版二选一：装 Setup.exe（推荐，自带运行环境），或解压便携 zip 双击 LanzouClassic.exe",
-  "url": "https://aka.doubaocdn.com/s/hMA9o1oqwI",
+  "url": "https://aka.doubaocdn.com/s/et7VVzN4MI",
   "source": {
-    "url": "https://aka.doubaocdn.com/s/LZgyBuUQTn",
-    "size": 245021,
-    "sha256": "7450fb65e641d4eec35a7bb0f56c51375ad2f59ec94edf8c668b453eec5db409"
+    "url": "https://aka.doubaocdn.com/s/0coUgkIdqB",
+    "size": 4590642,
+    "sha256": "55db50dc623d61713f7aad61dae5690cfc8216c7297f57ef44ee2c8a5a13f84e"
   },
   "pc": {
-    "versionName": "4.6.0",
-    "package": "LanzouClassic-PC-4.6.0.zip",
-    "jar": "LanzouClassic-PC-4.6.0.jar",
-    "jarSize": 227319,
-    "jarSha256": "a7472ed4027b0f47262fed9571aea66c0dcec36d68e5d55bcdb1bc756489616d",
-    "zipSize": 254790,
-    "zipSha256": "6955c9c80ebc7090776df6f34e882c2cdae202d3db58f801376bbe7ad5189e71",
+    "versionName": "5.0.0",
+    "package": "LanzouClassic-PC-5.0.0.zip",
+    "jar": "LanzouClassic-PC-5.0.0.jar",
+    "jarSize": 271259,
+    "jarSha256": "2039a8f604a4ff6b7a1ec0639d6c5fd4ae7be6c3ca9eec86da6d7573c0b41179",
+    "zipSize": 296918,
+    "zipSha256": "ca02e3ebdeb9e6503e529779423b74267762b2ce9f0eac5ff513244aa83e8663",
     "run": "解压后双击 LanzouClassic.exe（图标已内嵌；已在跑时只切前台不开第二实例）。要自带运行环境请用 Setup 安装器",
-    "url": "https://aka.doubaocdn.com/s/KlJBbPfsjx",
+    "url": "https://aka.doubaocdn.com/s/3rQE7demfb",
     "exe": "LanzouClassic.exe",
     "exeSize": 378368,
-    "exeSha256": "2e7a62915f289f44a7d5997cafd441cf6283ca570af827f6833806a44dc9486c",
+    "exeSha256": "cb3755ebcaaff8c686c178f9bb5b97279ae07e3356cbac869b8f5ba5bed5c184",
     "ico": "LanzouClassic.ico",
     "icoSize": 370070,
-    "exeUrl": "https://aka.doubaocdn.com/s/d009NjVmd0",
-    "setup": "LanzouClassic-Setup-4.6.0.exe",
-    "setupSize": 86526580,
-    "setupSha256": "76ff1e408f523e3b0a6e511e686a385653a63c6142788d9e43edf9c115c2a12d",
-    "setupUrl": "https://aka.doubaocdn.com/s/aRtkUOvclJ",
+    "exeUrl": "https://aka.doubaocdn.com/s/3n2MVUBO0K",
+    "setup": "LanzouClassic-Setup-5.0.0.exe",
+    "setupSize": 86559505,
+    "setupSha256": "3f427c7000a35e72a5d91fe214ba30d1fdd83a286a8914b12503b856f1451807",
+    "setupUrl": "https://aka.doubaocdn.com/s/2b6xDWXTmd",
     "runtime": "精简 JRE 156MB（完整 JBR 476MB 去掉 jcef 内核与开发工具），装完即用，不需要另装 Java",
     "icoUrl": "https://aka.doubaocdn.com/s/0PxKfivUN9"
   },
   "lanzou": {
-    "dir": "LanzouClassic/v4.6.0",
-    "folderId": "14417543",
-    "folderUrl": "https://wwbmq.lanzouv.com/b01bjyosyd",
-    "folderPwd": "acpn",
+    "dir": "LanzouClassic/v5.0.0",
+    "folderId": "14417675",
+    "folderUrl": "https://wwbmq.lanzouv.com/b01bjyowmf",
+    "folderPwd": "drnu",
     "files": {
-      "apk": {
-        "id": "338414424",
-        "url": "https://wwbmq.lanzouv.com/ifhoc4kgd7ne",
-        "pwd": "5xzd"
-      },
-      "pcZip": {
-        "id": "338414425",
-        "url": "https://wwbmq.lanzouv.com/iDaJP4kgd7of",
-        "pwd": "5xqi"
-      },
-      "pcJar": {
-        "id": "338414426",
-        "url": "https://wwbmq.lanzouv.com/iO7Gk4kgd7pg",
-        "pwd": "6byq"
-      },
-      "source": {
-        "id": "338414428",
-        "url": "https://wwbmq.lanzouv.com/iOufw4kgd7ri",
-        "pwd": "hu1k"
-      },
-      "verify": {
-        "id": "338414431",
-        "url": "https://wwbmq.lanzouv.com/iS5Ek4kgd7ub",
-        "pwd": "4ssi"
-      },
-      "pcSetup": {
-        "id": "338414529",
-        "url": "https://wwbmq.lanzouv.com/ilZ9Y4kgdakj",
-        "pwd": "6fa3"
-      }
+      "apk": {"id": "338418674", "url": "https://wwbmq.lanzouv.com/iDqm94kgghpe", "pwd": "3icw"},
+      "pcZip": {"id": "338418676", "url": "https://wwbmq.lanzouv.com/i9Sqj4kgghrg", "pwd": "g5mr"},
+      "pcJar": {"id": "338418679", "url": "https://wwbmq.lanzouv.com/i1O114kgghuj", "pwd": "bdth"},
+      "source": {"id": "338418682", "url": "https://wwbmq.lanzouv.com/imGU24kgghxc", "pwd": "8xi0"},
+      "verify": {"id": "338418683", "url": "https://wwbmq.lanzouv.com/iazTj4kgghyd", "pwd": "hkhu"},
+      "pcSetup": {"id": "338418700", "url": "https://wwbmq.lanzouv.com/ioTuK4kggifa", "pwd": "8caw"}
     }
   },
-  "verifyUrl": "https://aka.doubaocdn.com/s/XDv1LFbffF"
+  "verifyUrl": "https://aka.doubaocdn.com/s/if17KYVX76"
 }
