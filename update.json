@@ -1,91 +1,100 @@
 {
   "app": "蓝奏云经典版",
   "package": "com.vmb.lanzou",
-  "versionName": "4.5.0",
-  "versionCode": 29,
+  "versionName": "4.6.0",
+  "versionCode": 30,
   "minSdk": 24,
   "targetSdk": 34,
   "size": 259216,
-  "sha256": "1c596eeaf6828179a09a0d91847e0b90e9381d73d8a482f0fa0c13ec97fabab2",
+  "sha256": "a401f87f62b211672579602fe3ce308c7ba5dedb9f7159d68c781442a30a639d",
   "signerSha256": "961ac9d934239f9f37e7d1e995287f35897bb2eec80c69db42d0ba382441262c",
   "minInstalledVersionCode": 1,
   "changelog": [
-    "菜单加「传输限速」，与手机版栏位对齐（电脑端）",
-    "传输中心加「全部暂停/继续」，一次停住或放开所有任务（双端）",
-    "传输中心加「重试失败」，失败/中断/暂停的一起重排，从断点续（双端）",
-    "多选一次取全部分享链接，可一键复制或另存 txt（电脑端；手机端已有）",
-    "上传前按单文件 100MB 上限筛选，超限直接列出跳过，不再传一半才失败（双端）",
-    "启动清理 7 天前的半成品 .part，能续传的不动（电脑端）",
-    "记住窗口大小与位置，跑到屏幕外自动回中（电脑端）",
-    "电脑版交付形态改为 exe（图标内嵌，双击即开，已在跑只切前台）",
-    "安卓 versionCode 29 / 4.5.0"
+    "上传加了落地校验：接口说成功还要回读目录确认文件真在，不在就当失败重试（双端）",
+    "上传失败重试从 1 次提到 3 次，退避 1.2s / 2.4s，每次重开输入流从零重传（双端）",
+    "遇到 429/503 不再硬撞：按服务器 Retry-After 等，没给就 1s→2s→4s→8s 退避，封顶 15s（双端共享层）",
+    "电脑版支持应用内自更新：比对版本→下载 zip→sha256 校验→解压→替换 jar/exe→自动重启（电脑端）",
+    "电脑版改网格分段渲染，1500 文件的大目录不再一次建 1500 个卡片（电脑端）",
+    "全局搜索增强：每个文件夹翻完所有页（原来只看第一页），上限提到 400 夹 / 1000 命中，双击命中项直接跳进它所在文件夹并定位到文件（电脑端）",
+    "账号与切换加「删除已保存的账号」，只清本机登录态不动网盘文件（电脑端）",
+    "托盘菜单补齐：检查更新 / 打开下载目录 / 关于（电脑端）",
+    "exe 工程化：文件属性带版本号与产品名、DPI 感知清单（permonitorv2）、单实例 Mutex、/optimize 编译（电脑端）",
+    "新增 Inno Setup 安装器：双击装到 Program Files，自带精简 runtime，有卸载入口与开机自启开关（电脑端）",
+    "构建工程化：共享类清单外置 shared-files.txt、一键 build-all.sh（出双端包＋跑 162 条断言）、新增限流退避测试用例",
+    "安卓 versionCode 30 / 4.6.0"
   ],
-  "installNote": "安卓安装前请先卸载旧版并清除数据；电脑版解压后双击 LanzouClassic.exe（换版只替换 jar，exe 不用重做）",
-  "url": "https://aka.doubaocdn.com/s/hgvxH67RpQ",
+  "installNote": "安卓安装前请先卸载旧版并清除数据；电脑版二选一：装 Setup.exe（推荐，自带运行环境），或解压便携 zip 双击 LanzouClassic.exe",
+  "url": "https://aka.doubaocdn.com/s/hMA9o1oqwI",
   "source": {
-    "url": "https://aka.doubaocdn.com/s/zxx89yTU6G",
-    "size": 225571,
-    "sha256": "1ac2c4ff2af12c722118bd7ce058193a608d3ae4c594df71fe3315bb2901f8e7"
+    "url": "https://aka.doubaocdn.com/s/LZgyBuUQTn",
+    "size": 245021,
+    "sha256": "7450fb65e641d4eec35a7bb0f56c51375ad2f59ec94edf8c668b453eec5db409"
   },
   "pc": {
-    "versionName": "4.5.0",
-    "package": "LanzouClassic-PC-4.5.0.zip",
-    "jar": "LanzouClassic-PC-4.5.0.jar",
-    "jarSize": 219404,
-    "jarSha256": "a84448d9c9b467cf33c5d85d9be247d09c1443e094debc92a7dc4208344e34e2",
-    "zipSize": 247494,
-    "zipSha256": "f15ed6914163ce8cc64680bcf0322431fba852297958ef79186b16f8f7c6ae97",
-    "run": "解压后双击 LanzouClassic.exe（图标已内嵌；已在跑时只切前台不开第二实例）。无 exe 时用 启动.bat：优先 runtime\\bin\\javaw.exe，退回系统 Java 17",
-    "url": "https://aka.doubaocdn.com/s/XQRoCZ4Yjd",
+    "versionName": "4.6.0",
+    "package": "LanzouClassic-PC-4.6.0.zip",
+    "jar": "LanzouClassic-PC-4.6.0.jar",
+    "jarSize": 227319,
+    "jarSha256": "a7472ed4027b0f47262fed9571aea66c0dcec36d68e5d55bcdb1bc756489616d",
+    "zipSize": 254790,
+    "zipSha256": "6955c9c80ebc7090776df6f34e882c2cdae202d3db58f801376bbe7ad5189e71",
+    "run": "解压后双击 LanzouClassic.exe（图标已内嵌；已在跑时只切前台不开第二实例）。要自带运行环境请用 Setup 安装器",
+    "url": "https://aka.doubaocdn.com/s/KlJBbPfsjx",
     "exe": "LanzouClassic.exe",
-    "exeSize": 376832,
-    "exeSha256": "aac13e2af9d82277d4f56cb126c5232b5b02db4265551bf5c7cf0aa5ee58f332",
+    "exeSize": 378368,
+    "exeSha256": "2e7a62915f289f44a7d5997cafd441cf6283ca570af827f6833806a44dc9486c",
     "ico": "LanzouClassic.ico",
     "icoSize": 370070,
-    "exeUrl": "https://aka.doubaocdn.com/s/ZVfqsqhi0W"
+    "exeUrl": "https://aka.doubaocdn.com/s/d009NjVmd0",
+    "setup": "LanzouClassic-Setup-4.6.0.exe",
+    "setupSize": 86526580,
+    "setupSha256": "76ff1e408f523e3b0a6e511e686a385653a63c6142788d9e43edf9c115c2a12d",
+    "setupUrl": "https://aka.doubaocdn.com/s/aRtkUOvclJ",
+    "runtime": "精简 JRE 156MB（完整 JBR 476MB 去掉 jcef 内核与开发工具），装完即用，不需要另装 Java",
+    "icoUrl": "https://aka.doubaocdn.com/s/0PxKfivUN9"
   },
   "lanzou": {
-    "dir": "LanzouClassic/v4.5.0",
-    "folderId": "14417224",
-    "folderUrl": "https://wwbmq.lanzouv.com/b01bjyok3e",
-    "folderPwd": "h10t",
+    "dir": "LanzouClassic/v4.6.0",
+    "folderId": "14417543",
+    "folderUrl": "https://wwbmq.lanzouv.com/b01bjyosyd",
+    "folderPwd": "acpn",
     "files": {
       "apk": {
-        "id": "338409040",
-        "url": "https://wwbmq.lanzouv.com/imuy44kg923a",
-        "pwd": "2edq",
-        "size": 259216
+        "id": "338414424",
+        "url": "https://wwbmq.lanzouv.com/ifhoc4kgd7ne",
+        "pwd": "5xzd"
       },
       "pcZip": {
-        "id": "338411122",
-        "url": "https://wwbmq.lanzouv.com/ih85A4kganxc",
-        "pwd": "6mxg",
-        "size": 247494
+        "id": "338414425",
+        "url": "https://wwbmq.lanzouv.com/iDaJP4kgd7of",
+        "pwd": "5xqi"
+      },
+      "pcJar": {
+        "id": "338414426",
+        "url": "https://wwbmq.lanzouv.com/iO7Gk4kgd7pg",
+        "pwd": "6byq"
       },
       "source": {
-        "id": "338409043",
-        "url": "https://wwbmq.lanzouv.com/irp1e4kg926d",
-        "pwd": "173f",
-        "size": 225571
-      },
-      "verify": {
-        "id": "338411129",
-        "url": "https://wwbmq.lanzouv.com/ia3QE4kgao4j",
-        "pwd": "4s3u"
+        "id": "338414428",
+        "url": "https://wwbmq.lanzouv.com/iOufw4kgd7ri",
+        "pwd": "hu1k"
       },
       "update": {
-        "id": "338411195",
-        "url": "https://wwbmq.lanzouv.com/iuPrp4kgapyf",
-        "pwd": "3aa7",
-        "note": "随版本更新的清单；此处给直接下载与文件夹两条路"
+        "id": "338414430",
+        "url": "https://wwbmq.lanzouv.com/isJ1U4kgd7ta",
+        "pwd": "cwb2"
       },
-      "exe": {
-        "id": "338411130",
-        "url": "https://wwbmq.lanzouv.com/idhXV4kgao5a",
-        "pwd": "1hbo",
-        "size": 376832
+      "verify": {
+        "id": "338414431",
+        "url": "https://wwbmq.lanzouv.com/iS5Ek4kgd7ub",
+        "pwd": "4ssi"
+      },
+      "pcSetup": {
+        "id": "338414529",
+        "url": "https://wwbmq.lanzouv.com/ilZ9Y4kgdakj",
+        "pwd": "6fa3"
       }
     }
   },
-  "verifyUrl": "https://aka.doubaocdn.com/s/TUupBSiQIu"
+  "verifyUrl": "https://aka.doubaocdn.com/s/XDv1LFbffF"
 }
