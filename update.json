@@ -67,10 +67,41 @@
   },
   "lanzou": {
     "dir": "LanzouClassic/v5.0.3",
-    "folderId": "",
-    "folderUrl": "",
-    "folderPwd": "",
-    "files": {}
+    "folderId": "14419102",
+    "folderUrl": "https://wwbmq.lanzouv.com/b01bjyq09c",
+    "folderPwd": "fuub",
+    "files": {
+      "apk": {
+        "id": "338490187",
+        "url": "https://wwbmq.lanzouv.com/i3kM04khzo6h",
+        "pwd": "apwa"
+      },
+      "pcZip": {
+        "id": "338490188",
+        "url": "https://wwbmq.lanzouv.com/is7m04khzo7i",
+        "pwd": "2qfr"
+      },
+      "pcJar": {
+        "id": "338490190",
+        "url": "https://wwbmq.lanzouv.com/iioFP4khzo9a",
+        "pwd": "1puv"
+      },
+      "source": {
+        "id": "338490195",
+        "url": "https://wwbmq.lanzouv.com/iDMgz4khzoef",
+        "pwd": "6z83"
+      },
+      "verify": {
+        "id": "338490196",
+        "url": "https://wwbmq.lanzouv.com/iclQB4khzofg",
+        "pwd": "bodx"
+      },
+      "pcSetup": {
+        "id": "338490214",
+        "url": "https://wwbmq.lanzouv.com/iRU3w4khzoxe",
+        "pwd": "46r9"
+      }
+    }
   },
   "verifyUrl": "https://aka.doubaocdn.com/s/wguBtOg0UU"
 }
