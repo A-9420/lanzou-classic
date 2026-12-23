@@ -1,37 +1,43 @@
 {
  "app": "蓝奏云经典版",
  "package": "com.vmb.lanzou",
- "versionName": "5.0.12",
- "versionCode": 43,
+ "versionName": "5.0.13",
+ "versionCode": 44,
  "minSdk": 24,
  "targetSdk": 34,
  "size": 271504,
- "sha256": "bafdee11b277c2371c7ecb315c33455b935652fc605eafb1aa4fcbdf4dc8eed6",
+ "sha256": "0ffe03c365ae8ede39c931a801a8ba0a9ab4593671a226baff416a6e582392c2",
  "signerSha256": "961ac9d934239f9f37e7d1e995287f35897bb2eec80c69db42d0ba382441262c",
  "minInstalledVersionCode": 1,
  "changelog": [
-  "5.0.12：电脑版弹窗能键盘操作了。ESC 走取消路径关掉，Enter 触发主按钮（没有主按钮时等同 ESC）—— 之前整个弹窗类一条键绑定都没有，开着弹窗只能回去找鼠标。",
-  "5.0.12：电脑版「提示 / 确认 / 输入」三种弹窗补上副标题「按 Esc 关闭」，标题区不再比菜单、输入弹窗矮一截，顺手把键盘能关这件事写在脸上。",
-  "5.0.12：电脑版弹窗位置夹紧到屏幕内。小屏或主窗贴着屏幕边时，弹窗不再被推出去一半（先扣掉任务栏再夹紧）。",
-  "5.0.12：电脑版按钮高度的魔法数 42 收成常量 BTN_H，和安卓 46 同族只有一个源头，后续调高度不再漏改。",
-  "5.0.12：安卓弹窗显式 setCancelable(true) + setCanceledOnTouchOutside(false)：返回键能关、点外部不误关，不再依赖系统默认值。",
-  "5.0.12：断言 357 → 371，新增 14 条守卫（键位必须在 showCentered 统一装、ESC 必须走取消、Enter 必须转主按钮、必须夹紧、副标题不许再传 null、安卓必须显式 setCancelable）。"
+  "5.0.13：电脑版弹窗骨架 11 条缺口一次收口（D1–D11）。三种弹窗原来是三套尺寸：列表 520 宽、提示区 460 宽、输入框 420 宽，总宽上限还写死 620 —— 现在统一到唯一内容宽 460，上限 496 由它推导，同一类弹窗不再每种一个宽度。",
+  "5.0.13：提示 / 确认弹窗的高度改按真实折行量算。原来只数文案里的 \\n 个数乘 18，一段没有任何换行的长说明会被算成两三行，内容区被压扁后用户看不到后半段；现在用 JTextArea 实测排版高度，再按可用屏高封顶。",
+  "5.0.13：长列表封顶从写死 320 改成「可用屏高 55%」与 320 取小，笔记本小屏和大屏都不再出现「列表一半在屏幕外」。",
+  "5.0.13：不滚动时不再留右侧 8px 滚动条空隙 —— 短菜单原来行右侧比左侧宽一截，看着像内容偏左。",
+  "5.0.13：弹窗标题与副标题单行超宽自算「…」。5.0.11 给菜单行补了省略却漏了标题，超长标题会把窗口撑超屏再被硬切。",
+  "5.0.13：菜单行内边距 14 → 18，与安卓行内边距同源；输入框内边距同步。",
+  "5.0.13：菜单副标题与安卓同构，从裸版本号改成「当前登录账号 · v5.0.13」。",
+  "5.0.13：输入框的提交只剩一条路（Enter 走 installKeys）。原来 input() 自己挂了 field ActionListener，input2() 靠键盘绑定，两条路径行为不一致。",
+  "5.0.13：弹窗夹屏改为先取主窗所在屏幕 —— 主窗在副屏时，原来会按默认屏的边界把弹窗夹到另一块屏幕上。",
+  "5.0.13：电脑版新增真加载态（loading，非模态、无按钮、Esc 不关），手动「检查更新」时显示并在结果到达时自动关闭；原来要先弹一个「正在检查，请稍等几秒」让人点确定才算查完。",
+  "5.0.13：断言 371 → 409，新增 38 条守卫覆盖 D1–D11（唯一内容宽、括号推导上限、折行量高度、屏高封顶、右边距分支、省略标题、重排、副标题同构、单提交路径、owner 屏夹紧、loading 非模态且可关）。",
+  "5.0.13：实机验证（Windows 真机）：正常标题弹窗 133×99、超长标题 496×99（正好封顶不溢出）、长标题+长副标题 496×99、空副标题 68×78；折行高度短文案 56、40 行长文案 340 封顶、单行无换行超长文案 84（证明不再按 \\n 计数）。"
  ],
- "installNote": "安卓安装前请先卸载旧版并清除数据（设置→应用→蓝奏云经典版→卸载并清除数据），再装新包；覆盖安装需签名一致，本版签名与历版相同可直接覆盖。电脑版用 Setup 覆盖安装即可（会先落新 jar 再起程序），或解压便携 zip 双击 LanzouClassic.exe。",
- "url": "https://aka.doubaocdn.com/s/u2e76K5O5L",
+ "installNote": "安卓安装前请先卸载旧版并清除数据（设置→应用→蓝奏云经典版→卸载并清除数据），再装新包；覆盖安装需签名一致，本版签名与历版相同可直接覆盖。电脑版用 Setup 覆盖安装即可（会先落新 jar 再起程序），或解压便携 zip 双击 LanzouClassic.exe。本版弹窗骨架改动较大，装机后建议点开一次「≡」菜单与「检查更新」确认排版。",
+ "url": "https://aka.doubaocdn.com/s/Tk9ZDPiS88",
  "source": {
-  "url": "https://aka.doubaocdn.com/s/fnwgvBJmNH",
-  "size": 283486,
-  "sha256": "26aaccd2f3fe547222aa73bf8dec074aae16c511be16ec586aea05cc76e8b90f"
+  "url": "https://aka.doubaocdn.com/s/T9BYoATgPD",
+  "size": 301585,
+  "sha256": "e7f2953b751372b7e227d7d3da5e18aef909c785a1a90095b92592f6a59ab6a4"
  },
  "pc": {
-  "versionName": "5.0.12",
-  "package": "LanzouClassic-PC-5.0.12.zip",
-  "jar": "LanzouClassic-PC-5.0.12.jar",
-  "jarSize": 297735,
-  "jarSha256": "130d80227c42f8d589e17c90d4910642f8f2da8fa98d0b6037e18972f80ab78d",
-  "zipSize": 322720,
-  "zipSha256": "f3204f797b51a77e7666652de8735ce43e0fc3d676876930533eb17b91237d35",
+  "versionName": "5.0.13",
+  "package": "LanzouClassic-PC-5.0.13.zip",
+  "jar": "LanzouClassic-PC-5.0.13.jar",
+  "jarSize": 299645,
+  "jarSha256": "a0351e6faf22d2bbbeb4f142a66c152245f66a04e368c04469e56cd3ad8af695",
+  "zipSize": 324501,
+  "zipSha256": "55cead00c698622e3ea328ee182accc4d61564a69c414ec778ffb676c8303e60",
   "update": {
    "mode": "in-app",
    "note": "点右上「具」→「检查更新」即在应用内下载、校验、替换、重启，不打开浏览器；安卓端同一条链路（下载→sha256→系统安装器）。8 源按完成顺序并行取最高版本，GitHub Contents API 为唯一实时源（镜像有缓存，只兜底）；版本相同时优先采信实时源，所以界面上的「清单来源」不会被镜像顶掉",
@@ -48,57 +54,57 @@
    "log": "%USERPROFILE%\\.lanzouclassic-pc\\update.log"
   },
   "run": "解压后双击 LanzouClassic.exe（图标已内嵌；已在跑时只切前台不开第二实例）。要自带运行环境请用 Setup 安装器",
-  "url": "https://aka.doubaocdn.com/s/XUvO6Ip5bN",
+  "url": "https://aka.doubaocdn.com/s/Df11qtz16l",
   "exe": "LanzouClassic.exe",
   "exeSize": 378368,
-  "exeSha256": "370ac204b1343df116cde3fce04a4e6ebd1875a2b5ce97340275cf59f8d9627c",
+  "exeSha256": "7fd7f903a996b0dc3f0968df7a37750ebd2d6b41446e203953971354da6d3a78",
   "ico": "LanzouClassic.ico",
   "icoSize": 370070,
-  "exeUrl": "https://aka.doubaocdn.com/s/NO986wLmUC",
-  "setup": "LanzouClassic-Setup-5.0.12.exe",
-  "setupSize": 86577375,
-  "setupSha256": "a3434ca3c3c0dc94f373472c2989c546180b2753d77db13934ae15e980a7b007",
-  "setupUrl": "https://aka.doubaocdn.com/s/UMUIueKTpa",
+  "exeUrl": "https://aka.doubaocdn.com/s/9Zfze1Qc0m",
+  "setup": "LanzouClassic-Setup-5.0.13.exe",
+  "setupSize": 86573352,
+  "setupSha256": "8ba6263af51da8c585043617c827aaf7d834c0be6ebf5da8d553a717d54a263b",
+  "setupUrl": "https://aka.doubaocdn.com/s/KL95NuFJS1",
   "runtime": "精简 JRE 156MB（完整 JBR 476MB 去掉 jcef 内核与开发工具），装完即用，不需要另装 Java",
   "icoUrl": "https://aka.doubaocdn.com/s/0PxKfivUN9"
  },
  "lanzou": {
-  "dir": "v5.0.12",
-  "folderId": "14433461",
-  "folderUrl": "https://wwbmq.lanzouv.com/b01bjz134b",
-  "folderPwd": "cxkk",
+  "dir": "v5.0.13",
+  "folderId": "14435847",
+  "folderUrl": "https://wwbmq.lanzouv.com/b01bjz2xeh",
+  "folderPwd": "8cc4",
   "files": {
    "apk": {
-    "id": "338619880",
-    "url": "https://wwbmq.lanzouv.com/icdhi4kkrqra",
-    "pwd": "6wkd"
+    "id": "338631891",
+    "url": "https://wwbmq.lanzouv.com/iERO94kl10eb",
+    "pwd": "2g4b"
    },
    "pcZip": {
-    "id": "338619887",
-    "url": "https://wwbmq.lanzouv.com/iSplZ4kkrqyh",
-    "pwd": "acu6"
+    "id": "338631892",
+    "url": "https://wwbmq.lanzouv.com/ilacJ4kl10fc",
+    "pwd": "f7c8"
    },
    "pcJar": {
-    "id": "338619892",
-    "url": "https://wwbmq.lanzouv.com/ig0le4kkrr3c",
-    "pwd": "cnvr"
+    "id": "338631893",
+    "url": "https://wwbmq.lanzouv.com/i6Yml4kl10gd",
+    "pwd": "c8og"
    },
    "pcSetup": {
-    "id": "338619911",
-    "url": "https://wwbmq.lanzouv.com/iMaB84kkrrmb",
-    "pwd": "aas3"
+    "id": "338631915",
+    "url": "https://wwbmq.lanzouv.com/iaAeM4kl112f",
+    "pwd": "gjzy"
    },
    "source": {
-    "id": "338619914",
-    "url": "https://wwbmq.lanzouv.com/ix1564kkrrpe",
-    "pwd": "dpfu"
+    "id": "338631917",
+    "url": "https://wwbmq.lanzouv.com/i0TlB4kl114h",
+    "pwd": "ha51"
    },
    "verify": {
-    "id": "338620016",
-    "url": "https://wwbmq.lanzouv.com/ivwU54kkrujg",
-    "pwd": "8yys"
+    "id": "338631918",
+    "url": "https://wwbmq.lanzouv.com/iq8QU4kl115i",
+    "pwd": "51sb"
    }
   }
  },
- "verifyUrl": "https://aka.doubaocdn.com/s/ozOp6G3gVb"
+ "verifyUrl": "https://aka.doubaocdn.com/s/SpPBtQggf5"
 }
