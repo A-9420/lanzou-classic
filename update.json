@@ -1,1 +1,104 @@
-{"app": "蓝奏云经典版", "package": "com.vmb.lanzou", "versionName": "5.0.11", "versionCode": 42, "minSdk": 24, "targetSdk": 34, "size": 271504, "sha256": "6110011af19deb83ca0ac5ebfa1acb2549135f681cf3c2dbf6c1998b14546c0d", "signerSha256": "961ac9d934239f9f37e7d1e995287f35897bb2eec80c69db42d0ba382441262c", "minInstalledVersionCode": 1, "changelog": ["5.0.11：长文案不再被裁。安卓动作行原本固定 46dp 高，文案一长（比如「上传到「很长的目录名」」）就换行、第二行被行高切掉半截；现在单行 + 尾部省略，一行到底。", "5.0.11：电脑版菜单行超宽文字改成自绘 + 补「…」，不再在边界硬切出半个字像乱码；和安卓的省略对齐。", "5.0.11：电脑版底部按钮 36 高改成 42（半径 21，和 42 高的菜单行是同一颗胶囊）；双键不再靠左浮着，改 GridLayout 等分撑满，和安卓的均分一致。", "5.0.11：行圆角统一走 BTN_R，弹窗信息区标签列补省略；断言 346 → 357。"], "installNote": "安卓安装前请先卸载旧版并清除数据（设置→应用→蓝奏云经典版→卸载并清除数据），再装新包；覆盖安装需签名一致，本版签名与历版相同可直接覆盖。电脑版用 Setup 覆盖安装即可（会先落新 jar 再起程序），或解压便携 zip 双击 LanzouClassic.exe。", "url": "https://aka.doubaocdn.com/s/ceQJ4KU5ky", "source": {"url": "https://aka.doubaocdn.com/s/PmESI9hjsM", "size": 281912, "sha256": "5be4becce5b0803d2b49c5bc3579050c7ffac7e35a554a547d155027f0f146c0"}, "pc": {"versionName": "5.0.11", "package": "LanzouClassic-PC-5.0.11.zip", "jar": "LanzouClassic-PC-5.0.11.jar", "jarSize": 295479, "jarSha256": "770664a050218380aa251e01784946df8f17b14586689f6bb82dadf82e92468b", "zipSize": 320684, "zipSha256": "f95576a74625c79bb5a8c28fe8b1b7269424e396754edcc8edae4b2155f594d7", "update": {"mode": "in-app", "note": "点右上「具」→「检查更新」即在应用内下载、校验、替换、重启，不打开浏览器；安卓端同一条链路（下载→sha256→系统安装器）。8 源按完成顺序并行取最高版本，GitHub Contents API 为唯一实时源（镜像有缓存，只兜底）；版本相同时优先采信实时源，所以界面上的「清单来源」不会被镜像顶掉", "sources": ["https://api.github.com/repos/A-9420/lanzou-classic/contents/update.json?ref=main", "https://gh-proxy.com/https://raw.githubusercontent.com/A-9420/lanzou-classic/main/update.json", "https://ghproxy.net/https://raw.githubusercontent.com/A-9420/lanzou-classic/main/update.json", "https://ghfast.top/https://raw.githubusercontent.com/A-9420/lanzou-classic/main/update.json", "https://fastly.jsdelivr.net/gh/A-9420/lanzou-classic@main/update.json", "https://gcore.jsdelivr.net/gh/A-9420/lanzou-classic@main/update.json", "https://cdn.jsdelivr.net/gh/A-9420/lanzou-classic@main/update.json", "https://raw.githubusercontent.com/A-9420/lanzou-classic/main/update.json"], "log": "%USERPROFILE%\\.lanzouclassic-pc\\update.log"}, "run": "解压后双击 LanzouClassic.exe（图标已内嵌；已在跑时只切前台不开第二实例）。要自带运行环境请用 Setup 安装器", "url": "https://aka.doubaocdn.com/s/blW0pTC4B4", "exe": "LanzouClassic.exe", "exeSize": 378368, "exeSha256": "9fd1485fd579bc9010aef14decc0c0a5f9109f795ec38222e1b5f446c9711ead", "ico": "LanzouClassic.ico", "icoSize": 370070, "exeUrl": "https://aka.doubaocdn.com/s/jcaRCoZlKg", "setup": "LanzouClassic-Setup-5.0.11.exe", "setupSize": 86601569, "setupSha256": "716ffffd22224aca2ebabab7aca3c49eba9220633aabc4dd329dc60677dca497", "setupUrl": "https://aka.doubaocdn.com/s/hlVjJuKFRg", "runtime": "精简 JRE 156MB（完整 JBR 476MB 去掉 jcef 内核与开发工具），装完即用，不需要另装 Java", "icoUrl": "https://aka.doubaocdn.com/s/0PxKfivUN9"}, "lanzou": {"dir": "v5.0.11", "folderId": "14425051", "folderUrl": "https://wwbmq.lanzouv.com/b01bjyulib", "folderPwd": "2g3x", "files": {"apk": {"id": "338555640", "url": "https://wwbmq.lanzouv.com/iVxNS4kje6ba", "pwd": "25sd"}, "pcZip": {"id": "338555643", "url": "https://wwbmq.lanzouv.com/ihnLM4kje6ed", "pwd": "4hr0"}, "pcJar": {"id": "338555644", "url": "https://wwbmq.lanzouv.com/i6GYh4kje6fe", "pwd": "dkhe"}, "pcSetup": {"id": "338555668", "url": "https://wwbmq.lanzouv.com/iJ6sa4kje73i", "pwd": "3s49"}, "source": {"id": "338555669", "url": "https://wwbmq.lanzouv.com/ijj9G4kje74j", "pwd": "2yuu"}, "verify": {"id": "338555714", "url": "https://wwbmq.lanzouv.com/iloVo4kje8de", "pwd": "622q"}}}, "verifyUrl": "https://aka.doubaocdn.com/s/ZzOlXnV6eE"}
+{
+ "app": "蓝奏云经典版",
+ "package": "com.vmb.lanzou",
+ "versionName": "5.0.12",
+ "versionCode": 43,
+ "minSdk": 24,
+ "targetSdk": 34,
+ "size": 271504,
+ "sha256": "bafdee11b277c2371c7ecb315c33455b935652fc605eafb1aa4fcbdf4dc8eed6",
+ "signerSha256": "961ac9d934239f9f37e7d1e995287f35897bb2eec80c69db42d0ba382441262c",
+ "minInstalledVersionCode": 1,
+ "changelog": [
+  "5.0.12：电脑版弹窗能键盘操作了。ESC 走取消路径关掉，Enter 触发主按钮（没有主按钮时等同 ESC）—— 之前整个弹窗类一条键绑定都没有，开着弹窗只能回去找鼠标。",
+  "5.0.12：电脑版「提示 / 确认 / 输入」三种弹窗补上副标题「按 Esc 关闭」，标题区不再比菜单、输入弹窗矮一截，顺手把键盘能关这件事写在脸上。",
+  "5.0.12：电脑版弹窗位置夹紧到屏幕内。小屏或主窗贴着屏幕边时，弹窗不再被推出去一半（先扣掉任务栏再夹紧）。",
+  "5.0.12：电脑版按钮高度的魔法数 42 收成常量 BTN_H，和安卓 46 同族只有一个源头，后续调高度不再漏改。",
+  "5.0.12：安卓弹窗显式 setCancelable(true) + setCanceledOnTouchOutside(false)：返回键能关、点外部不误关，不再依赖系统默认值。",
+  "5.0.12：断言 357 → 371，新增 14 条守卫（键位必须在 showCentered 统一装、ESC 必须走取消、Enter 必须转主按钮、必须夹紧、副标题不许再传 null、安卓必须显式 setCancelable）。"
+ ],
+ "installNote": "安卓安装前请先卸载旧版并清除数据（设置→应用→蓝奏云经典版→卸载并清除数据），再装新包；覆盖安装需签名一致，本版签名与历版相同可直接覆盖。电脑版用 Setup 覆盖安装即可（会先落新 jar 再起程序），或解压便携 zip 双击 LanzouClassic.exe。",
+ "url": "https://aka.doubaocdn.com/s/u2e76K5O5L",
+ "source": {
+  "url": "https://aka.doubaocdn.com/s/fnwgvBJmNH",
+  "size": 283486,
+  "sha256": "26aaccd2f3fe547222aa73bf8dec074aae16c511be16ec586aea05cc76e8b90f"
+ },
+ "pc": {
+  "versionName": "5.0.12",
+  "package": "LanzouClassic-PC-5.0.12.zip",
+  "jar": "LanzouClassic-PC-5.0.12.jar",
+  "jarSize": 297735,
+  "jarSha256": "130d80227c42f8d589e17c90d4910642f8f2da8fa98d0b6037e18972f80ab78d",
+  "zipSize": 322720,
+  "zipSha256": "f3204f797b51a77e7666652de8735ce43e0fc3d676876930533eb17b91237d35",
+  "update": {
+   "mode": "in-app",
+   "note": "点右上「具」→「检查更新」即在应用内下载、校验、替换、重启，不打开浏览器；安卓端同一条链路（下载→sha256→系统安装器）。8 源按完成顺序并行取最高版本，GitHub Contents API 为唯一实时源（镜像有缓存，只兜底）；版本相同时优先采信实时源，所以界面上的「清单来源」不会被镜像顶掉",
+   "sources": [
+    "https://api.github.com/repos/A-9420/lanzou-classic/contents/update.json?ref=main",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/A-9420/lanzou-classic/main/update.json",
+    "https://ghproxy.net/https://raw.githubusercontent.com/A-9420/lanzou-classic/main/update.json",
+    "https://ghfast.top/https://raw.githubusercontent.com/A-9420/lanzou-classic/main/update.json",
+    "https://fastly.jsdelivr.net/gh/A-9420/lanzou-classic@main/update.json",
+    "https://gcore.jsdelivr.net/gh/A-9420/lanzou-classic@main/update.json",
+    "https://cdn.jsdelivr.net/gh/A-9420/lanzou-classic@main/update.json",
+    "https://raw.githubusercontent.com/A-9420/lanzou-classic/main/update.json"
+   ],
+   "log": "%USERPROFILE%\\.lanzouclassic-pc\\update.log"
+  },
+  "run": "解压后双击 LanzouClassic.exe（图标已内嵌；已在跑时只切前台不开第二实例）。要自带运行环境请用 Setup 安装器",
+  "url": "https://aka.doubaocdn.com/s/XUvO6Ip5bN",
+  "exe": "LanzouClassic.exe",
+  "exeSize": 378368,
+  "exeSha256": "370ac204b1343df116cde3fce04a4e6ebd1875a2b5ce97340275cf59f8d9627c",
+  "ico": "LanzouClassic.ico",
+  "icoSize": 370070,
+  "exeUrl": "https://aka.doubaocdn.com/s/NO986wLmUC",
+  "setup": "LanzouClassic-Setup-5.0.12.exe",
+  "setupSize": 86577375,
+  "setupSha256": "a3434ca3c3c0dc94f373472c2989c546180b2753d77db13934ae15e980a7b007",
+  "setupUrl": "https://aka.doubaocdn.com/s/UMUIueKTpa",
+  "runtime": "精简 JRE 156MB（完整 JBR 476MB 去掉 jcef 内核与开发工具），装完即用，不需要另装 Java",
+  "icoUrl": "https://aka.doubaocdn.com/s/0PxKfivUN9"
+ },
+ "lanzou": {
+  "dir": "v5.0.12",
+  "folderId": "14433461",
+  "folderUrl": "https://wwbmq.lanzouv.com/b01bjz134b",
+  "folderPwd": "cxkk",
+  "files": {
+   "apk": {
+    "id": "338619880",
+    "url": "https://wwbmq.lanzouv.com/icdhi4kkrqra",
+    "pwd": "6wkd"
+   },
+   "pcZip": {
+    "id": "338619887",
+    "url": "https://wwbmq.lanzouv.com/iSplZ4kkrqyh",
+    "pwd": "acu6"
+   },
+   "pcJar": {
+    "id": "338619892",
+    "url": "https://wwbmq.lanzouv.com/ig0le4kkrr3c",
+    "pwd": "cnvr"
+   },
+   "pcSetup": {
+    "id": "338619911",
+    "url": "https://wwbmq.lanzouv.com/iMaB84kkrrmb",
+    "pwd": "aas3"
+   },
+   "source": {
+    "id": "338619914",
+    "url": "https://wwbmq.lanzouv.com/ix1564kkrrpe",
+    "pwd": "dpfu"
+   },
+   "verify": {
+    "id": "338619915",
+    "url": "https://wwbmq.lanzouv.com/iUm2N4kkrrqf",
+    "pwd": "hydc"
+   }
+  }
+ },
+ "verifyUrl": "https://aka.doubaocdn.com/s/0YVHZAN8cu"
+}
