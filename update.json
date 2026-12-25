@@ -1,1 +1,116 @@
-__CONTENT__
+{
+ "app": "蓝奏云经典版",
+ "package": "com.vmb.lanzou",
+ "versionName": "5.0.18",
+ "versionCode": 49,
+ "minSdk": 24,
+ "targetSdk": 34,
+ "size": 275600,
+ "sha256": "efc65e42391a6cd1ed5738aa2ee9555dc5a69c4364672182f927d7dc136149da",
+ "signerSha256": "961ac9d934239f9f37e7d1e995287f35897bb2eec80c69db42d0ba382441262c",
+ "minInstalledVersionCode": 1,
+ "changelog": [
+  "5.0.18：「关于」不再是那块停在旧版的 changelog 长墙。安卓写的是「蓝奏云经典版 3.4.0」配 3.3.0–4.0.0 的整段更新记录，电脑版停在 4.5.0，两个入口的版号都比「检查更新」里的当前版本落后一大截。现在两端换成同一套 10 行口径：版本（含 versionCode）/ 接口 / 界面 / 账号 / 下载 / 更新 / 单文件上限 / 重命名 / 本版 / 最近三版，只讲这个客户端怎么连蓝奏云、能干什么、哪里有限制。真机 1080×2400 实测弹窗满宽、十行全部可读、超出屏幕可滚动；电脑版同一口径，另保留本地数据目录、下载目录与缓存占用。",
+  "5.0.18：打开分享链接的域名判断从「链接里有没有 lanzou 这个词」改成真白名单。旧判据下 https://evil.example/?x=lanzou 这种查询串里带 lanzou 的链接也能过第一道筛，会被当成本站分享。现在只认 lanzou.com / lanzouj / lanzoux / lanzoui / lanzouv / lanzouw / lanzouy / woozooo.com 这 8 个主域及其子域，lanzou.com.evil.example 这类伪后缀一律挡住；分享面板与剪贴板两条入口都走同一份判断。真机双向取证：伪造链接不再弹面板，真链 https://wwbmq.lanzouv.com/iBiWJ4kqv5cj 面板弹出且链接已预填。",
+  "5.0.18：界面回归从「凭眼睛看截图」变成可断言的脚本。新增 tools/ui_pixel_check.py（零第三方依赖，只用标准库解 PNG），按规则文件对截图断言四件事：弹窗占屏比（防塌成竖条）、区域内「有墨」比例（防标题被挤成 0 宽）、两点之间的色差（防行胶囊连成一块）、两块区域的均值色差。脚本自带对抗自检：合成一张满宽好图和一张 44dp 竖条图（就是 5.0.17 修过的那个现场），好图必须全过、竖条图必须被抓，跑不过就说明检查器本身坏了。已接入 smoke 第 4 段，本版「关于」截图的 5 条断言全部 PASS。",
+  "5.0.18：断言总数 492 → 513（新增「链接白名单」21 条：四条伪造链接必须拦住、七个主域与子域必须放行、大小写与端口、分享文本抽链接与提取码、null 与空串不误判），19 组全过、失败组 0。smoke 四段全绿：版本一致性（安卓 5.0.18 = 电脑版 5.0.18 = versionCode 49）、双端断言、归档指纹、UI 像素。",
+  "5.0.18：电脑版同版升到 5.0.18.0（Setup 覆盖安装实测：旧版 jar 自动清掉、安装目录只剩 5.0.18 一份、1000×620 标题「电脑版 5.0.18」、登录态 4 项保留）。安装前请按老规矩：安卓先卸旧清数据再全新装，电脑版直接跑 Setup 覆盖。"
+ ],
+ "installNote": "安卓安装前请先卸载旧版并清除数据（设置→应用→蓝奏云经典版→卸载并清除数据），再装新包；签名与历版相同，也可直接覆盖。电脑版用 Setup 覆盖安装即可（会自动清掉旧版 jar），或解压便携 zip 双击 LanzouClassic.exe（这条要求机器上已有 Java 17）。本版主要改「关于」页内容与分享链接的域名判断，功能操作路径没有变化。",
+ "url": "https://aka.doubaocdn.com/s/Xj0Y9bOZ7j",
+ "source": {
+  "url": "https://aka.doubaocdn.com/s/UyGuo9kelj",
+  "size": 1533905,
+  "sha256": "0da9a530e25c2f1ea01a6788b73fd37dc8dd476968e1d5a5a1ac30963a9b7362"
+ },
+ "pc": {
+  "versionName": "5.0.18",
+  "package": "LanzouClassic-PC-5.0.18.zip",
+  "jar": "LanzouClassic-PC-5.0.18.jar",
+  "jarSize": 301188,
+  "jarSha256": "b0cd5cabea4fa3bf3007a0431494449734924dd10e16360084f79a0e3f0968dc",
+  "zipSize": 326658,
+  "zipSha256": "22494ac4e9f5409be03aa89074d125f7979fb6712479f3a05db0f1fc8e19f89f",
+  "update": {
+   "mode": "in-app",
+   "note": "点右上「具」→「检查更新」即在应用内下载、校验、替换、重启，不打开浏览器；安卓端同一条链路（下载→sha256→系统安装器）。8 源按完成顺序并行取最高版本，GitHub Contents API 为唯一实时源（镜像有缓存，只兜底）；版本相同时优先采信实时源，所以界面上的「清单来源」不会被镜像顶掉",
+   "sources": [
+    "https://api.github.com/repos/A-9420/lanzou-classic/contents/update.json?ref=main",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/A-9420/lanzou-classic/main/update.json",
+    "https://ghproxy.net/https://raw.githubusercontent.com/A-9420/lanzou-classic/main/update.json",
+    "https://ghfast.top/https://raw.githubusercontent.com/A-9420/lanzou-classic/main/update.json",
+    "https://fastly.jsdelivr.net/gh/A-9420/lanzou-classic@main/update.json",
+    "https://gcore.jsdelivr.net/gh/A-9420/lanzou-classic@main/update.json",
+    "https://cdn.jsdelivr.net/gh/A-9420/lanzou-classic@main/update.json",
+    "https://raw.githubusercontent.com/A-9420/lanzou-classic/main/update.json"
+   ],
+   "log": "%USERPROFILE%\\.lanzouclassic-pc\\update.log"
+  },
+  "run": "解压后双击 LanzouClassic.exe（图标已内嵌；已在跑时只切前台不开第二实例）。要自带运行环境请用 Setup 安装器",
+  "url": "https://aka.doubaocdn.com/s/Phu0514VpE",
+  "exe": "LanzouClassic.exe",
+  "exeSize": 379904,
+  "exeSha256": "9389e0be5f8803c65e590ae6a41d4a7fde631b399f7f31b0e29a015748070d0b",
+  "ico": "LanzouClassic.ico",
+  "icoSize": 370070,
+  "exeUrl": "https://aka.doubaocdn.com/s/moN5KUAL5l",
+  "setup": "LanzouClassic-Setup-5.0.18.exe",
+  "setupSize": 86578582,
+  "setupSha256": "00dd1a8ad7bee45e7ed45d204984716af57bc07401b875dcb3d036d8468af4af",
+  "setupUrl": "https://aka.doubaocdn.com/s/GCbqTnIFyn",
+  "runtime": "精简 JRE 156MB（完整 JBR 476MB 去掉 jcef 内核与开发工具），装完即用，不需要另装 Java",
+  "icoUrl": "https://aka.doubaocdn.com/s/4DSbXVQlGn",
+  "pack": {
+   "launcher": "Launcher.cs",
+   "launcherUrl": "https://aka.doubaocdn.com/s/JfPpAOTaRg",
+   "manifest": "app.manifest",
+   "manifestUrl": "https://aka.doubaocdn.com/s/kfmT3VpuTE",
+   "iss": "LanzouClassic.iss",
+   "issUrl": "https://aka.doubaocdn.com/s/RH5bPZceRU"
+  }
+ },
+ "lanzou": {
+  "dir": "v5.0.18",
+  "folderId": "14518323",
+  "folderUrl": "https://wwbmq.lanzouv.com/b01bk0uked",
+  "folderPwd": "5pp3",
+  "files": {
+   "apk": {
+    "id": "338909991",
+    "url": "https://wwbmq.lanzouv.com/idaOa4kqzleb",
+    "pwd": "2w7y"
+   },
+   "pcZip": {
+    "id": "338909993",
+    "url": "https://wwbmq.lanzouv.com/i44oN4kqzlgd",
+    "pwd": "gi8v"
+   },
+   "pcJar": {
+    "id": "338909995",
+    "url": "https://wwbmq.lanzouv.com/ifAZO4kqzlif",
+    "pwd": "gcw9"
+   },
+   "pcSetup": {
+    "id": "338910045",
+    "url": "https://wwbmq.lanzouv.com/ilPqk4kqzmwf",
+    "pwd": "axgg"
+   },
+   "source": {
+    "id": "338909998",
+    "url": "https://wwbmq.lanzouv.com/iVgGF4kqzlli",
+    "pwd": "ajtr"
+   },
+   "verify": {
+    "id": "338910001",
+    "url": "https://wwbmq.lanzouv.com/iHIL34kqzlob",
+    "pwd": "7xum"
+   },
+   "update": {
+    "id": "338910089",
+    "url": "https://wwbmq.lanzouv.com/ido964kqzo4j",
+    "pwd": "6j03"
+   }
+  }
+ },
+ "verifyUrl": "https://aka.doubaocdn.com/s/ob2pDLR6AS"
+}
