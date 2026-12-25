@@ -1,37 +1,37 @@
 {
  "app": "蓝奏云经典版",
  "package": "com.vmb.lanzou",
- "versionName": "5.0.15",
- "versionCode": 46,
+ "versionName": "5.0.16",
+ "versionCode": 47,
  "minSdk": 24,
  "targetSdk": 34,
  "size": 275600,
- "sha256": "b24ef6c3a154cde8032e325834663252014f7dac4d79a4e691979c9b28cd4e4d",
+ "sha256": "493b05913bf18cc4c85c102cd85315af59ee90cf708e040bcda61a128a1baf83",
  "signerSha256": "961ac9d934239f9f37e7d1e995287f35897bb2eec80c69db42d0ba382441262c",
  "minInstalledVersionCode": 1,
  "changelog": [
-  "5.0.15：回收站能用了。站点对手机返回的是移动版页面，条目没有勾选框、操作链接是 action=file_restore&file_id=、名字在 div.my 里、大小是「5.9 K」这种不带 B 的写法，而解析器只认桌面版结构 —— 所以过去点开回收站恒显示「页面里没认出条目」，实测 470 项一条都看不到。现在两种版式都认，并按版式分向取内容窗口；真机实测 470 项（文件 422 · 文件夹 48）逐条名字、大小、id、恢复按钮全对。",
-  "5.0.15：弹窗菜单的「胶囊底」终于真的画出来了。这是一个从 5.0.6 起就存在的隐形缺陷：圆角背景函数 Ui.round(fill, radius, stroke, strokeW) 在调用处把颜色写进了线宽位置，圆角底拿到一个十亿像素的描边，整块底色不渲染 —— 所以 11 行菜单一直看着是一串纯文字（行内与行间像素完全相同）。参数顺序修正 + 新增 Ui.pillBg（常态/按下态两张底），现在 11 颗独立胶囊、行间有缝。",
-  "5.0.15：菜单不再只露 7 项。列表视口原来按 392dp 或屏高 62% 取小，1080×2400 上只够 7 行多一点，「检查更新」被切成一条半行；改成 600dp 或屏高 72%，11 项 + 取消一屏全见，超长列表仍可滚并带底部渐隐。",
-  "5.0.15：新建文件夹、打开分享链接两个输入弹窗补上「取消」。原来只有单键，只能靠返回键退出，跟其它弹窗不是一个语言；现在都是「取消 + 主操作」双键。",
-  "5.0.15：电脑版安装器升级时清掉上一版 jar。此前安装目录会同时留着 5.0.11/5.0.12/5.0.13 三份老 jar（启动器靠取版本号最大者才没出岔子），现在装前清 LanzouClassic-PC-*.jar，目录只剩本版一份。",
-  "5.0.15：断言 443 → 464。新增回收站解析 17 条（移动版与桌面版同 id 同文件名、无 B 单位大小、空回收站判空、人机校验页判不可识别），并把「不许把描边颜色写到线宽位」钉成防回归断言。"
+  "5.0.16：下载不再「100% 完成却找不到文件」。API≥29 走 MediaStore 时过去只 insert 不校验，撞上「MediaStore 里有行、盘上文件已被删」的陈旧行，新行与新文件会一起被回收，而下载函数已正常返回 —— 传输中心显示 45 K/45 K · 100%、带「打开」，点开只有「没有能打开它的应用」。现在三道护栏：同名陈旧行先清、真占用才改名 xxx(1).ext；写完按文件句柄核对大小是否等于源文件；不等就删行抛错，任务落 FAILED 并显示「应 X 字节，实际 Y 字节」。",
+  "5.0.16：离线库「打开」不再假装能打开。打开前先验文件是否真的在（文件句柄 statSize / File.exists），记录还在但文件没了就明确提示「本地文件已不存在」并指路重新下载，不再甩一句「没有能打开它的应用」。",
+  "5.0.16：回收站恢复的落点说清楚。真机实测删除→回收站→恢复三步都对，但恢复后文件回的是「全部文件」根目录、不是删除前所在的文件夹（站点 file_restore 固有行为）。过去文案写「恢复到原来的位置」，属我方口径错误，现在单项恢复与「全部恢复」都写明「落在「全部文件」根目录」。",
+  "5.0.16：电脑版补上 DPI 感知（5.0.13 起欠的 D12）。新增 pack/app.manifest（dpiAware=true/pm + dpiAwareness=PerMonitorV2），启动器 SetProcessDpiAwarenessContext(PER_MONITOR_AWARE_V2) 并按 GetDpiForSystem()/96 把缩放比以 -Dsun.java2d.uiScale 传给 JVM，Pc.java 兜底打开 uiScale.enabled。实测窗口 100% 1000×620 / 125% 1250×775 / 150% 1500×930，字迹清晰无裁切。",
+  "5.0.16：工程治理三条。smoke.sh 加 set -o pipefail（此前 gate_check | tail 把真实退出码 1 吞成 0）；第三方参考目录 ref/ → _refs/（规范 3.1 隔离），gate_check 排除集合同步加 _refs；AutoBrowserProPC 三个浮动依赖锁到 package-lock 实装版本（electron 33.4.11 / onnxruntime-node 1.20.1 / @electron/packager 18.4.4）。",
+  "5.0.16：断言 464 → 479。新增 DestNamingTest 15 条钉住落盘命名规则（目录必须是 Download/蓝奏云/、同名递进保持扩展名、无扩展名与隐藏文件、非法字符替换、unique() 链式占用），命名逻辑从 TransferCenter 抽成纯逻辑类 DestNaming。"
  ],
- "installNote": "安卓安装前请先卸载旧版并清除数据（设置→应用→蓝奏云经典版→卸载并清除数据），再装新包；覆盖安装需签名一致，本版签名与历版相同可直接覆盖。电脑版用 Setup 覆盖安装即可（会自动清掉旧版 jar），或解压便携 zip 双击 LanzouClassic.exe。本版重点是回收站与弹窗菜单，装机后建议先点一次「⋯」菜单看 11 项是否一屏全见、再点「回收站」看条目是否列出来。",
- "url": "https://aka.doubaocdn.com/s/0PUtD8mqaX",
+ "installNote": "安卓安装前请先卸载旧版并清除数据（设置→应用→蓝奏云经典版→卸载并清除数据），再装新包；覆盖安装需签名一致，本版签名与历版相同可直接覆盖。电脑版用 Setup 覆盖安装即可（会自动清掉旧版 jar），或解压便携 zip 双击 LanzouClassic.exe。本版重点是下载落盘可靠性（下载完请到「下载/蓝奏云」核对文件确实在）与电脑版高分屏缩放；若你之前在 125%/150% 缩放屏上觉得界面糊，这版会按真实缩放比重新排版。",
+ "url": "https://aka.doubaocdn.com/s/9h98tkEDbp",
  "source": {
-  "url": "https://aka.doubaocdn.com/s/RBWi54sA0k",
-  "size": 416915,
-  "sha256": "93a96d2c9000ee6b74d4e6c376f89edc17144f3f89d175d256cd191818e6edf7"
+  "url": "https://aka.doubaocdn.com/s/2dfE7FRaf4",
+  "size": 427349,
+  "sha256": "40a51d658ea5d3b47508449a9b72c3065b254b42b4ed352c5eca1c17454ff7cd"
  },
  "pc": {
-  "versionName": "5.0.15",
-  "package": "LanzouClassic-PC-5.0.15.zip",
-  "jar": "LanzouClassic-PC-5.0.15.jar",
-  "jarSize": 302092,
-  "jarSha256": "a4f1107a95d85f1ccdf8fcd5a94d0915e9d604362fc5767bc95b2ff0a16334cd",
-  "zipSize": 326607,
-  "zipSha256": "3a2d6f219e851c18f1de3a151344bd7ad5f077bb3d3c2c4a22d33a5d23b9d892",
+  "versionName": "5.0.16",
+  "package": "LanzouClassic-PC-5.0.16.zip",
+  "jar": "LanzouClassic-PC-5.0.16.jar",
+  "jarSize": 302195,
+  "jarSha256": "b8dade8a417a4fa306180b080e2fb8607947ab432c32d86d7d13197fc81230f3",
+  "zipSize": 327408,
+  "zipSha256": "902f1d381caeb213f275425d5b6e8273b5b181b18b26b371ef4ff4334ce57bba",
   "update": {
    "mode": "in-app",
    "note": "点右上「具」→「检查更新」即在应用内下载、校验、替换、重启，不打开浏览器；安卓端同一条链路（下载→sha256→系统安装器）。8 源按完成顺序并行取最高版本，GitHub Contents API 为唯一实时源（镜像有缓存，只兜底）；版本相同时优先采信实时源，所以界面上的「清单来源」不会被镜像顶掉",
@@ -48,33 +48,65 @@
    "log": "%USERPROFILE%\\.lanzouclassic-pc\\update.log"
   },
   "run": "解压后双击 LanzouClassic.exe（图标已内嵌；已在跑时只切前台不开第二实例）。要自带运行环境请用 Setup 安装器",
-  "url": "https://aka.doubaocdn.com/s/hB75KRvrbC",
+  "url": "https://aka.doubaocdn.com/s/IVTPB2l2US",
   "exe": "LanzouClassic.exe",
-  "exeSize": 378368,
-  "exeSha256": "131ae28787520542a0db08de1456a311736eefcc1b33bebf10f895a281753dd2",
+  "exeSize": 379904,
+  "exeSha256": "596cee3e5a4156775e11b3d3be97e3fafc0c1510765e340ab37926c719a0d608",
   "ico": "LanzouClassic.ico",
   "icoSize": 370070,
-  "exeUrl": "https://aka.doubaocdn.com/s/7dqe6NVeoK",
-  "setup": "LanzouClassic-Setup-5.0.15.exe",
-  "setupSize": 86581937,
-  "setupSha256": "4bf36bcc78c89a60b0a813687c51027ce6592fdf9917d3b2ec31d4509b661898",
-  "setupUrl": "https://aka.doubaocdn.com/s/mEDU7BwuTh",
+  "exeUrl": "https://aka.doubaocdn.com/s/RgZfSQ2Fvg",
+  "setup": "LanzouClassic-Setup-5.0.16.exe",
+  "setupSize": 86592870,
+  "setupSha256": "b1b3aa5a90ed749e5522f855c8fee55fc6dfb8fc329ced324a8bac95d747043b",
+  "setupUrl": "https://aka.doubaocdn.com/s/fyUaZTWKZV",
   "runtime": "精简 JRE 156MB（完整 JBR 476MB 去掉 jcef 内核与开发工具），装完即用，不需要另装 Java",
-  "icoUrl": "https://aka.doubaocdn.com/s/XUeA9iFWFi"
- },
- "lanzou": {
-  "dir": "v5.0.15",
-  "folderId": "14439734",
-  "folderUrl": "https://wwbmq.lanzouv.com/b01bjz5xde",
-  "folderPwd": "emqg",
-  "files": {
-   "apk": {"id": "338643677", "url": "https://wwbmq.lanzouv.com/ibNAp4kla3sh", "pwd": "5w7a"},
-   "pcZip": {"id": "338643680", "url": "https://wwbmq.lanzouv.com/i2Gpf4kla3va", "pwd": "24fo"},
-   "pcJar": {"id": "338643681", "url": "https://wwbmq.lanzouv.com/i2EjI4kla3wb", "pwd": "gupf"},
-   "pcSetup": {"id": "338643704", "url": "https://wwbmq.lanzouv.com/iNZk34kla4je", "pwd": "g1rj"},
-   "source": {"id": "338643706", "url": "https://wwbmq.lanzouv.com/iRie44kla4lg", "pwd": "36af"},
-   "verify": {"id": "338643765", "url": "https://wwbmq.lanzouv.com/inTFq4kla68f", "pwd": "bicf"}
+  "icoUrl": "https://aka.doubaocdn.com/s/XUeA9iFWFi",
+  "pack": {
+   "launcher": "Launcher.cs",
+   "launcherUrl": "https://aka.doubaocdn.com/s/YOQbZPJz4X",
+   "manifest": "app.manifest",
+   "manifestUrl": "https://aka.doubaocdn.com/s/2nCmPgsE9R",
+   "iss": "LanzouClassic.iss",
+   "issUrl": "https://aka.doubaocdn.com/s/7bAL27oVjU"
   }
  },
- "verifyUrl": "https://aka.doubaocdn.com/s/uP1yq7c6q4"
+ "lanzou": {
+  "dir": "v5.0.16",
+  "folderId": "14516135",
+  "folderUrl": "https://wwbmq.lanzouv.com/b01bk0svmf",
+  "folderPwd": "dhqy",
+  "files": {
+   "apk": {
+    "id": "338903342",
+    "url": "https://wwbmq.lanzouv.com/iz9PF4kqugpc",
+    "pwd": "chv7"
+   },
+   "pcZip": {
+    "id": "338903343",
+    "url": "https://wwbmq.lanzouv.com/i8srV4kqugqd",
+    "pwd": "2hfe"
+   },
+   "pcJar": {
+    "id": "338903345",
+    "url": "https://wwbmq.lanzouv.com/iiGeh4kqugsf",
+    "pwd": "5uip"
+   },
+   "pcSetup": {
+    "id": "338903363",
+    "url": "https://wwbmq.lanzouv.com/iGF3L4kquhad",
+    "pwd": "hzgm"
+   },
+   "source": {
+    "id": "338903364",
+    "url": "https://wwbmq.lanzouv.com/i6KGL4kquhbe",
+    "pwd": "g8ki"
+   },
+   "verify": {
+    "id": "338903366",
+    "url": "https://wwbmq.lanzouv.com/iuPqL4kquhdg",
+    "pwd": "3sc4"
+   }
+  }
+ },
+ "verifyUrl": "https://aka.doubaocdn.com/s/f4C85dnsSv"
 }
