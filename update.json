@@ -14,6 +14,7 @@
   "5.0.21：能看的范围按内容判，不看后缀——zip、apk、jar、docx、xlsx、pptx 等一切 ZIP 容器都能列；不是 ZIP 的文件（比如 86MB 的 Setup.exe）会直接告诉你「不是 ZIP」，不会白下一整包。站点不支持 Range 且文件 ≤32MB 时自动降级整包解析，超过 32MB 明确报「不支持在线查看」。",
   "5.0.21：清单页给出「N 个文件 · M 个目录 · 解压后 X · 包体 Y · 省 Z%」；按顶层目录分组、逐组折叠；支持原始/大小/名称三种排序；搜索框实时过滤，命中的组自动展开。长按条目复制包内路径。安卓与电脑版是同一份解析源码（ZipIndex / ZipLoader 编进两端），界面各自原生。",
   "5.0.21：走查中修掉两个真缺陷——搜索时命中的组还是折叠的（改成有搜索词就强制展开、并放开每组条数上限）；ZIP 里没写时间的条目被显示成 1980-01-01 07:30（改成显示「—」）。另外修了电脑版压缩包窗口顶栏被工具条顶掉的布局 bug（BorderLayout 里 BEFORE_FIRST_LINE 与 NORTH 是同一个常量）。",
+  "5.0.21：电脑版压缩包窗口的配色按冷启动实机走查修了两处——内容面板原先不刷底色（PcWidgets.clear() 出来的是非透明面板，只 setBackground 不会画），浅色标题在白底上几乎看不见，现在面板自绘深色底；列头被 Nimbus 忽略 setBackground 画成浅灰底 + 浅灰字，改成自绘渲染器。改完真机复验：标题、文件名、摘要、列头都清晰可读。",
   "5.0.21：电脑版同版补三处桌面交互——ESC 键关闭窗口、没选行就点「复制选中路径」会提示先选一行、过滤时底部显示「过滤出 N / M 条」。",
   "5.0.21：断言 586 → 660（新增 ZipIndexTest 74 条），失败组 0。",
   "5.0.21：电脑版同版升到 5.0.21.0。安装前请按老规矩：安卓先卸旧清数据再全新装，电脑版直接跑 Setup 覆盖。"
@@ -29,10 +30,10 @@
   "versionName": "5.0.21",
   "package": "LanzouClassic-PC-5.0.21.zip",
   "jar": "LanzouClassic-PC-5.0.21.jar",
-  "jarSize": 336641,
-  "jarSha256": "43408521aa119a8464fbdf00e3d10b172f781ede1f78b053b9618899de0242bc",
-  "zipSize": 358733,
-  "zipSha256": "72381339e3f847f3e8a8a5c0e76ed6dd0f30ce20757b907f695edea43c4f01f4",
+  "jarSize": 337780,
+  "jarSha256": "5dc6bf04639ade1777159f41a712ac413cb5a0662c68b35d6150c9d493fb5bf3",
+  "zipSize": 359628,
+  "zipSha256": "8d914f3a8c392d77d5193731e46552900c50609fd9d8c8d75eedfd12f46462fd",
   "update": {
    "mode": "in-app",
    "note": "点右上「具」→「检查更新」即在应用内下载、校验、替换、重启，不打开浏览器；安卓端同一条链路（下载→sha256→系统安装器）。8 源按完成顺序并行取最高版本，GitHub Contents API 为唯一实时源（镜像有缓存，只兜底）；版本相同时优先采信实时源，所以界面上的「清单来源」不会被镜像顶掉",
@@ -49,7 +50,7 @@
    "log": "%USERPROFILE%\\.lanzouclassic-pc\\update.log"
   },
   "run": "解压后双击 LanzouClassic.exe（图标已内嵌；已在跑时只切前台不开第二实例）。要自带运行环境请用 Setup 安装器",
-  "url": "https://aka.doubaocdn.com/s/6IVMd1tqCL",
+  "url": "https://aka.doubaocdn.com/s/7bqDPrC8IL",
   "exe": "LanzouClassic.exe",
   "exeSize": 379904,
   "exeSha256": "9a6b9eb4ff80f409312d0085ebca9cd114220453b22b95bac4cbdd61869559b5",
@@ -57,9 +58,9 @@
   "icoSize": 370070,
   "exeUrl": "https://aka.doubaocdn.com/s/nW8CixvoUE",
   "setup": "LanzouClassic-Setup-5.0.21.exe",
-  "setupSize": 86629492,
-  "setupSha256": "f37291f8423524174a19e0ef01b21fa8beb977256ae527c6b0cd367104ed8abb",
-  "setupUrl": "https://aka.doubaocdn.com/s/JS2UTSce7r",
+  "setupSize": 86611021,
+  "setupSha256": "11347820b86982185600b774cf4505ded240fd7caa53b4b05164ecb20d18dbfc",
+  "setupUrl": "https://aka.doubaocdn.com/s/bvFk5bzUC0",
   "runtime": "精简 JRE 156MB（完整 JBR 476MB 去掉 jcef 内核与开发工具），装完即用，不需要另装 Java",
   "icoUrl": "https://aka.doubaocdn.com/s/4DSbXVQlGn",
   "pack": {
@@ -83,19 +84,19 @@
     "pwd": "9faz"
    },
    "pcZip": {
-    "id": "339038867",
-    "url": "https://wwbmq.lanzouv.com/i7lIB4ktr1ah",
-    "pwd": "2d0x"
+    "id": "339040599",
+    "url": "https://wwbmq.lanzouv.com/iDZyA4ktsdej",
+    "pwd": "arw1"
    },
    "pcJar": {
-    "id": "339038869",
-    "url": "https://wwbmq.lanzouv.com/ipn1d4ktr1cj",
-    "pwd": "ecdz"
+    "id": "339040598",
+    "url": "https://wwbmq.lanzouv.com/iyMyS4ktsddi",
+    "pwd": "1zwf"
    },
    "pcSetup": {
-    "id": "339038925",
-    "url": "https://wwbmq.lanzouv.com/iBdnr4ktr2wf",
-    "pwd": "4fzr"
+    "id": "339040632",
+    "url": "https://wwbmq.lanzouv.com/ictlr4ktsebc",
+    "pwd": "8ngb"
    },
    "exe": {
     "id": "339038928",
