@@ -22,9 +22,9 @@
  "installNote": "安卓安装前请先卸载旧版并清除数据（设置→应用→蓝奏云经典版→卸载并清除数据），再装新包；签名与历版相同，也可直接覆盖。电脑版用 Setup 覆盖安装即可（会自动清掉旧版 jar），或解压便携 zip 双击 LanzouClassic.exe（这条要求机器上已有 Java 17）。本版新增「查看包内文件」：在文件行上点开操作菜单即可看到，不下载整包。",
  "url": "https://aka.doubaocdn.com/s/IRawauFyY3",
  "source": {
-  "url": "https://aka.doubaocdn.com/s/hJgyxjyHTR",
-  "size": 5214541,
-  "sha256": "4db2c13e09dee0769d3dfcd257e3dee3901ab472d7b513058116f68dd876f089"
+  "url": "https://aka.doubaocdn.com/s/IwRdq76qcL",
+  "size": 5238510,
+  "sha256": "e9347479c2a80befd026fae49634d2c5e34056b972aa22dcd879db49d9bd72a3"
  },
  "pc": {
   "versionName": "5.0.21",
@@ -104,14 +104,14 @@
     "pwd": "6281"
    },
    "source": {
-    "id": "339038876",
-    "url": "https://wwbmq.lanzouv.com/i6kVC4ktr1jg",
-    "pwd": "9kuk"
+    "id": "339041297",
+    "url": "https://wwbmq.lanzouv.com/i70QH4ktswsh",
+    "pwd": "h1c6"
    },
    "verify": {
-    "id": "339040867",
-    "url": "https://wwbmq.lanzouv.com/iPtS24ktskuh",
-    "pwd": "drj3"
+    "id": "339041332",
+    "url": "https://wwbmq.lanzouv.com/ih3bg4ktsxrc",
+    "pwd": "c586"
    },
    "update": {
     "id": "",
@@ -121,5 +121,5 @@
    }
   }
  },
- "verifyUrl": "https://aka.doubaocdn.com/s/jeMzx5TZGd"
+ "verifyUrl": "https://aka.doubaocdn.com/s/ZbS8fFxdUi"
 }
