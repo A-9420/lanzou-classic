@@ -19,9 +19,9 @@
  "installNote": "安卓安装前请先卸载旧版并清除数据（设置→应用→蓝奏云经典版→卸载并清除数据），再装新包；签名与历版相同，也可直接覆盖。电脑版用 Setup 覆盖安装即可（会自动清掉旧版 jar），或解压便携 zip 双击 LanzouClassic.exe（这条要求机器上已有 Java 17）。本版为维护版：还 TD-027 字段冗余、双端圆角对齐、文档版本对齐，功能与 5.0.22 一致。",
  "url": "https://aka.doubaocdn.com/s/gKsy28CVnr",
  "source": {
-  "url": "https://aka.doubaocdn.com/s/t09V2OO06F",
-  "size": 519819,
-  "sha256": "9c9dbbd73f5bdbd99d2c99e7ec60c648d34823f348bd0991c1b2a2ddeb18f695"
+  "url": "https://aka.doubaocdn.com/s/V7tnDAyUY8",
+  "size": 513232,
+  "sha256": "b8810f95490541d06a7043426959bc23f81d858a35ebfedeba50f0ccea6b66fc"
  },
  "pc": {
   "versionName": "5.0.23",
@@ -82,10 +82,10 @@
    "pcJar": { "id": "339714076", "url": "https://wwbmq.lanzouv.com/iQ5MM4l8813g", "pwd": "5gg8" },
    "pcSetup": { "id": "339714095", "url": "https://wwbmq.lanzouv.com/iZED14l881mf", "pwd": "2d2r" },
    "exe": { "id": "339714101", "url": "https://wwbmq.lanzouv.com/iWmG44l881sb", "pwd": "2xjt" },
-   "source": { "id": "339714077", "url": "https://wwbmq.lanzouv.com/ipoO74l8814h", "pwd": "8zzv" },
-   "verify": { "id": "339714190", "url": "https://wwbmq.lanzouv.com/iSnJH4l8849a", "pwd": "767f" },
-   "update": { "id": "339714078", "url": "https://wwbmq.lanzouv.com/i7KYs4l8815i", "pwd": "e9q7", "note": "本目录内 update-5.0.23.txt（清单本身，不参与自引用）" }
+   "source": { "id": "339714657", "url": "https://wwbmq.lanzouv.com/ilVZJ4l88h8h", "pwd": "4ytm" },
+   "verify": { "id": "339714993", "url": "https://wwbmq.lanzouv.com/itCL64l88qkd", "pwd": "3wf7" },
+   "update": { "id": "339714961", "url": "https://wwbmq.lanzouv.com/iT1w44l88pob", "pwd": "gk4z", "note": "本目录内 update-5.0.23.txt（清单本身，不参与自引用）" }
   }
  },
- "verifyUrl": "https://aka.doubaocdn.com/s/cM2swRLVVR"
+ "verifyUrl": "https://aka.doubaocdn.com/s/6L0Dpk5LV8"
 }
