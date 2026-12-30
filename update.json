@@ -1,39 +1,36 @@
 {
  "app": "蓝奏云经典版",
  "package": "com.vmb.lanzou",
- "versionName": "5.0.21",
- "versionCode": 52,
+ "versionName": "5.0.22",
+ "versionCode": 53,
  "minSdk": 24,
  "targetSdk": 34,
  "size": 291984,
- "sha256": "5b7f6a63d17a4b82b7cf1782d4bf048b07583ccadf6462557a152ed98925b920",
+ "sha256": "df23489ed3ddda6822acd44cc4d556b9f92ea019267811a26234d0c01161e342",
  "signerSha256": "961ac9d934239f9f37e7d1e995287f35897bb2eec80c69db42d0ba382441262c",
  "minInstalledVersionCode": 1,
  "changelog": [
-  "5.0.21：一个文件行上多了「查看包内文件」——不下载整包，直接看 ZIP 里有什么。蓝奏云直链支持 HTTP Range，所以做法是：取直链 → 探总长 → 读尾部 68KB 找 EOCD → 再按偏移读中央目录 → 本地解出全部条目。实测 4MB 的源码包从点击到出清单约 4.5 秒，全程只取了几十 KB。",
-  "5.0.21：能看的范围按内容判，不看后缀——zip、apk、jar、docx、xlsx、pptx 等一切 ZIP 容器都能列；不是 ZIP 的文件（比如 86MB 的 Setup.exe）会直接告诉你「不是 ZIP」，不会白下一整包。站点不支持 Range 且文件 ≤32MB 时自动降级整包解析，超过 32MB 明确报「不支持在线查看」。",
-  "5.0.21：清单页给出「N 个文件 · M 个目录 · 解压后 X · 包体 Y · 省 Z%」；按顶层目录分组、逐组折叠；支持原始/大小/名称三种排序；搜索框实时过滤，命中的组自动展开。长按条目复制包内路径。安卓与电脑版是同一份解析源码（ZipIndex / ZipLoader 编进两端），界面各自原生。",
-  "5.0.21：走查中修掉两个真缺陷——搜索时命中的组还是折叠的（改成有搜索词就强制展开、并放开每组条数上限）；ZIP 里没写时间的条目被显示成 1980-01-01 07:30（改成显示「—」）。另外修了电脑版压缩包窗口顶栏被工具条顶掉的布局 bug（BorderLayout 里 BEFORE_FIRST_LINE 与 NORTH 是同一个常量）。",
-  "5.0.21：电脑版压缩包窗口的配色按冷启动实机走查修了两处——内容面板原先不刷底色（PcWidgets.clear() 出来的是非透明面板，只 setBackground 不会画），浅色标题在白底上几乎看不见，现在面板自绘深色底；列头被 Nimbus 忽略 setBackground 画成浅灰底 + 浅灰字，改成自绘渲染器。改完真机复验：标题、文件名、摘要、列头都清晰可读。",
-  "5.0.21：电脑版同版补三处桌面交互——ESC 键关闭窗口、没选行就点「复制选中路径」会提示先选一行、过滤时底部显示「过滤出 N / M 条」。",
-  "5.0.21：断言 586 → 660（新增 ZipIndexTest 74 条），失败组 0。",
-  "5.0.21：电脑版同版升到 5.0.21.0。安装前请按老规矩：安卓先卸旧清数据再全新装，电脑版直接跑 Setup 覆盖。"
+  "5.0.22：热修——5.0.21 新增的「查看包内文件」页在条目较多的压缩包上 OOM 崩溃（OutOfMemoryError，崩在组头绑定点击监听）。根因是整页用 ScrollView+LinearLayout 把每条目都实例化成一套 View、没有回收；折叠态的组也先把文件行建满再隐藏；逐字搜索、切排序、折叠又整棵重建，峰值内存叠加。",
+  "5.0.22：查看页整体重写为回收式 ListView + Adapter，四种行类型（组头/目录/文件/显示全部）按类型复用；折叠组只出组头，展开组文件按每组 200 条分批，超出出「显示全部 N 项」；分组结果按关键词与排序缓存，渲染加 Throwable 兜底，条目再多也不把堆撑爆。",
+  "5.0.22：回归新增 10000 条目 / 100 目录压测用例，断言解析不丢条目、分组文件数一致、组数 100、关键词命中 100 条；断言 660 → 664，失败组 0。",
+  "5.0.22：真机走查（Redmi Note 12 Turbo / Android 15，卸旧清数据全新安装）：80 文件压缩包正常渲染、组可折叠、搜索 manifest 自动展开命中项，全程无 OOM、无崩溃弹窗，logcat 无 FATAL。",
+  "5.0.22：遗留如实标注——长按复制路径的 Toast 本轮未抓帧（长按监听沿用 5.0.21 基线未改）；电脑版界面本轮未实机复验，jar 为重编产物。安装前老规矩：安卓先卸旧清数据再全新装，电脑版跑 Setup 覆盖。"
  ],
- "installNote": "安卓安装前请先卸载旧版并清除数据（设置→应用→蓝奏云经典版→卸载并清除数据），再装新包；签名与历版相同，也可直接覆盖。电脑版用 Setup 覆盖安装即可（会自动清掉旧版 jar），或解压便携 zip 双击 LanzouClassic.exe（这条要求机器上已有 Java 17）。本版新增「查看包内文件」：在文件行上点开操作菜单即可看到，不下载整包。",
- "url": "https://aka.doubaocdn.com/s/IRawauFyY3",
+ "installNote": "安卓安装前请先卸载旧版并清除数据（设置→应用→蓝奏云经典版→卸载并清除数据），再装新包；签名与历版相同，也可直接覆盖。电脑版用 Setup 覆盖安装即可（会自动清掉旧版 jar），或解压便携 zip 双击 LanzouClassic.exe（这条要求机器上已有 Java 17）。本版为包内查看页的内存崩溃热修，功能与 5.0.21 一致。",
+ "url": "https://aka.doubaocdn.com/s/igYy5APFTR",
  "source": {
-  "url": "https://aka.doubaocdn.com/s/IwRdq76qcL",
-  "size": 5238510,
-  "sha256": "e9347479c2a80befd026fae49634d2c5e34056b972aa22dcd879db49d9bd72a3"
+  "url": "https://aka.doubaocdn.com/s/hUXxaPL1fY",
+  "size": 518690,
+  "sha256": "63675542db5daae2d919e9c185fac2be34d12f6666d895ea8f608bd73c51ea03"
  },
  "pc": {
-  "versionName": "5.0.21",
-  "package": "LanzouClassic-PC-5.0.21.zip",
-  "jar": "LanzouClassic-PC-5.0.21.jar",
-  "jarSize": 337780,
-  "jarSha256": "5dc6bf04639ade1777159f41a712ac413cb5a0662c68b35d6150c9d493fb5bf3",
-  "zipSize": 359628,
-  "zipSha256": "8d914f3a8c392d77d5193731e46552900c50609fd9d8c8d75eedfd12f46462fd",
+  "versionName": "5.0.22",
+  "package": "LanzouClassic-PC-5.0.22.zip",
+  "jar": "LanzouClassic-PC-5.0.22.jar",
+  "jarSize": 337781,
+  "jarSha256": "d0473e9c69ff6028b5916b83f5c3713ad72e6a299e708e255ea3c9f8491f03ca",
+  "zipSize": 359571,
+  "zipSha256": "ff29a7a5374210b3e7059903a9429d7cb41d8d9d861c5c4204d6944a8665eb6f",
   "update": {
    "mode": "in-app",
    "note": "点右上「具」→「检查更新」即在应用内下载、校验、替换、重启，不打开浏览器；安卓端同一条链路（下载→sha256→系统安装器）。8 源按完成顺序并行取最高版本，GitHub Contents API 为唯一实时源（镜像有缓存，只兜底）；版本相同时优先采信实时源，所以界面上的「清单来源」不会被镜像顶掉",
@@ -50,76 +47,78 @@
    "log": "%USERPROFILE%\\.lanzouclassic-pc\\update.log"
   },
   "run": "解压后双击 LanzouClassic.exe（图标已内嵌；已在跑时只切前台不开第二实例）。要自带运行环境请用 Setup 安装器",
-  "url": "https://aka.doubaocdn.com/s/7bqDPrC8IL",
+  "url": "https://aka.doubaocdn.com/s/kXmyT7X0q3",
   "exe": "LanzouClassic.exe",
   "exeSize": 379904,
-  "exeSha256": "9a6b9eb4ff80f409312d0085ebca9cd114220453b22b95bac4cbdd61869559b5",
+  "exeSha256": "2ea8557f6dfcf5fe74a14ff2182e3d9c9381e79f5dbbea491ed43589d6bbdfa4",
   "ico": "LanzouClassic.ico",
   "icoSize": 370070,
-  "exeUrl": "https://aka.doubaocdn.com/s/nW8CixvoUE",
-  "setup": "LanzouClassic-Setup-5.0.21.exe",
-  "setupSize": 86611021,
-  "setupSha256": "11347820b86982185600b774cf4505ded240fd7caa53b4b05164ecb20d18dbfc",
-  "setupUrl": "https://aka.doubaocdn.com/s/bvFk5bzUC0",
+  "exeUrl": "https://aka.doubaocdn.com/s/zO5f2vwF77",
+  "setup": "LanzouClassic-Setup-5.0.22.exe",
+  "setupSize": 86609185,
+  "setupSha256": "a3779e67157d51b3b1028e802775ae654c020fdedf835ce2ed9e70c3471f778b",
+  "setupUrl": "https://aka.doubaocdn.com/s/ezLzzVquHx",
   "runtime": "精简 JRE 156MB（完整 JBR 476MB 去掉 jcef 内核与开发工具），装完即用，不需要另装 Java",
-  "icoUrl": "https://aka.doubaocdn.com/s/4DSbXVQlGn",
+  "icoUrl": "https://aka.doubaocdn.com/s/ycMAJqx2s1",
   "pack": {
    "launcher": "Launcher.cs",
-   "launcherUrl": "https://aka.doubaocdn.com/s/sd2ZuUyrIN",
+   "launcherUrl": "https://aka.doubaocdn.com/s/k7O9qYCYPm",
    "manifest": "app.manifest",
-   "manifestUrl": "https://aka.doubaocdn.com/s/THXkOcmGHs",
+   "manifestUrl": "https://aka.doubaocdn.com/s/8NrwXwmDJ0",
    "iss": "LanzouClassic.iss",
-   "issUrl": "https://aka.doubaocdn.com/s/KX8tJsDSVa"
+   "issUrl": "https://aka.doubaocdn.com/s/CHzNx9IBZ4",
+   "readme": "README-电脑版.md",
+   "readmeUrl": "https://aka.doubaocdn.com/s/9IsJAQWuQu"
   }
  },
  "lanzou": {
-  "dir": "v5.0.21",
-  "folderId": "14557166",
-  "folderUrl": "https://wwbmq.lanzouv.com/b01bk1ojdg",
-  "folderPwd": "8cou",
+  "dir": "v5.0.22",
+  "folderId": "14669496",
+  "folderUrl": "https://wwbmq.lanzouv.com/b01bk437ng",
+  "folderPwd": "hp20",
   "files": {
    "apk": {
-    "id": "339038864",
-    "url": "https://wwbmq.lanzouv.com/itbQM4ktr17e",
-    "pwd": "9faz"
+    "id": "339708253",
+    "url": "https://wwbmq.lanzouv.com/iKOOk4l83jcd",
+    "pwd": "h723"
    },
    "pcZip": {
-    "id": "339040599",
-    "url": "https://wwbmq.lanzouv.com/iDZyA4ktsdej",
-    "pwd": "arw1"
+    "id": "339708256",
+    "url": "https://wwbmq.lanzouv.com/i59bz4l83jfg",
+    "pwd": "d7m5"
    },
    "pcJar": {
-    "id": "339040598",
-    "url": "https://wwbmq.lanzouv.com/iyMyS4ktsddi",
-    "pwd": "1zwf"
+    "id": "339708259",
+    "url": "https://wwbmq.lanzouv.com/i6Hpk4l83jij",
+    "pwd": "1v35"
    },
    "pcSetup": {
-    "id": "339040632",
-    "url": "https://wwbmq.lanzouv.com/ictlr4ktsebc",
-    "pwd": "8ngb"
+    "id": "339708305",
+    "url": "https://wwbmq.lanzouv.com/iYelu4l83ksf",
+    "pwd": "1u3f"
    },
    "exe": {
-    "id": "339038928",
-    "url": "https://wwbmq.lanzouv.com/isOSy4ktr2zi",
-    "pwd": "6281"
+    "id": "339708309",
+    "url": "https://wwbmq.lanzouv.com/ipZwU4l83kwj",
+    "pwd": "bgvk"
    },
    "source": {
-    "id": "339041297",
-    "url": "https://wwbmq.lanzouv.com/i70QH4ktswsh",
-    "pwd": "h1c6"
+    "id": "339708261",
+    "url": "https://wwbmq.lanzouv.com/iq3zs4l83jkb",
+    "pwd": "cher"
    },
    "verify": {
-    "id": "339041332",
-    "url": "https://wwbmq.lanzouv.com/ih3bg4ktsxrc",
-    "pwd": "c586"
+    "id": "339708265",
+    "url": "https://wwbmq.lanzouv.com/izitD4l83jof",
+    "pwd": "bzgr"
    },
    "update": {
-    "id": "",
-    "url": "",
-    "pwd": "",
-    "note": "本目录内 update-5.0.21.txt（清单本身，不参与自引用）"
+    "id": "339708262",
+    "url": "https://wwbmq.lanzouv.com/i7YPj4l83jlc",
+    "pwd": "dx1x",
+    "note": "本目录内 update-5.0.22.txt（清单本身，不参与自引用）"
    }
   }
  },
- "verifyUrl": "https://aka.doubaocdn.com/s/ZbS8fFxdUi"
+ "verifyUrl": "https://aka.doubaocdn.com/s/vs6qMuw4KJ"
 }
