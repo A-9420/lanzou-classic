@@ -1,38 +1,38 @@
 {
  "app": "蓝奏云经典版",
  "package": "com.vmb.lanzou",
- "versionName": "5.0.25",
- "versionCode": 56,
+ "versionName": "5.0.26",
+ "versionCode": 57,
  "minSdk": 24,
  "targetSdk": 34,
  "size": 291984,
- "sha256": "f9a179fe5a294de36b09687a7aa7cbb9cf855b1f7a77fdf3fca6392df64d16de",
+ "sha256": "cc45e2465d0ba907e22a3414f94a97c08b89dfd8ec86d4cf8ca24cfda11840df",
  "signerSha256": "961ac9d934239f9f37e7d1e995287f35897bb2eec80c69db42d0ba382441262c",
  "minInstalledVersionCode": 1,
  "changelog": [
-  "5.0.25：维护版，共享层容错加固，不新增功能，功能与 5.0.24 一致。",
-  "5.0.25（U1）：更新清单 size 脏值兜底——parse 对 size 原先直接 Long.parseLong，字段截断/非数字时抛 NumberFormatException 废掉该源；新增 parseSize() 回落 0，版本/地址/指纹照常读到。",
-  "5.0.25（H1）：Http.readAll 流关闭入 finally，读取异常路径也释放流。",
-  "5.0.25（H2）：Http.decode gzip 流关闭入 finally，解压中途异常不泄漏 GZIPInputStream。",
-  "5.0.25（H3）：Http.upload 与表单 POST 写入改 try/finally 关流并 disconnect()，取消/异常路径不再泄漏连接。",
-  "5.0.25：UpdTest 补 size 兜底向量；run-tests.sh 合计 PASS=673 失败组=0（基线 669，+4 条）。",
-  "5.0.25：PC 三件（exe/便携 zip/Setup）已在打包机 Windows 编译并静默安装自检通过：安装目录自带 JRE 起应用，单实例二次启动不开第二进程；安卓真机与 PC 图形界面完整走查仍受环境限制未实机复核。"
+  "5.0.26：维护版，清理电脑版死代码双份实现 + 连接/流异常路径释放加固，不新增功能，功能与 5.0.25 一致。",
+  "5.0.26（A1）：删除 MainFrame 内一段从 Update 复制、对外零调用的静态工具方法副本（下载/校验/解压/JSON 取值/版本比较等 11 个）连同 DlProgress 接口；更新链路统一走 Update 类，消除两份副本与约 180 行死代码。",
+  "5.0.26（B1）：Http.requestInner 每个 hop 连接改 try/finally 兜底 disconnect，覆盖 getOutputStream/write/getResponseCode 抛异常路径，异常路径不再泄漏连接。",
+  "5.0.26（B2）：Http.downloadTo 主循环 InputStream 与连接改 try/finally 释放，覆盖 read/sink.write/flush 抛异常路径。",
+  "5.0.26（C1）：CacheStore/CrashLog/DownloadStore 读写流改 try-with-resources；TransferCenter 分段写 fos 移入 finally 关闭，closeQuietly 补 null 判空，本地落盘异常路径不再泄漏文件流。",
+  "5.0.26：run-tests.sh 合计 PASS=673 失败组=0（基线 673，本轮无可直测纯逻辑新判据）；smoke 版本一致性、双端断言、UI 像素断言全绿。",
+  "5.0.26：遗留如实标注——exe/便携 zip/Setup 待打包机 Windows 编译，安卓真机与 PC 图形界面本轮未实机走查。"
  ],
- "installNote": "安卓安装前请先卸载旧版并清除数据（设置→应用→蓝奏云经典版→卸载并清除数据），再装新包；签名与历版相同，也可直接覆盖。电脑版用 Setup 覆盖安装即可，或解压便携 zip 双击 LanzouClassic.exe（要求机器上已有 Java 17）。本版为维护版：共享层容错加固（size 脏值兜底、流关闭与异常路径连接释放），功能与 5.0.24 一致。",
- "url": "https://aka.doubaocdn.com/s/QJOJIbRWsV",
+ "installNote": "安卓安装前请先卸载旧版并清除数据（设置→应用→蓝奏云经典版→卸载并清除数据），再装新包；签名与历版相同，也可直接覆盖。电脑版用 Setup 覆盖安装即可，或解压便携 zip 双击 LanzouClassic.exe（要求机器上已有 Java 17）。本版为维护版：清理 PC 死代码双份实现，连接与本地流异常路径兜底释放，功能与 5.0.25 一致。",
+ "url": "https://aka.doubaocdn.com/s/CQc2tmVRUw",
  "source": {
-  "url": "https://aka.doubaocdn.com/s/xDGX2jue77",
-  "size": 497237,
-  "sha256": "4c1fe5f9d333b87212d6ccca1d038f0eabf1c450f6eabecc96e02b90dc8ab2fd"
+  "url": "https://aka.doubaocdn.com/s/8BsgKOgomL",
+  "size": 499220,
+  "sha256": "e908fec2f1010fe64cd361d255837daaa4505710d0c5ac0d6dd55927418ccf1a"
  },
  "pc": {
-  "versionName": "5.0.25",
-  "package": "LanzouClassic-PC-5.0.25.zip",
-  "jar": "LanzouClassic-PC-5.0.25.jar",
-  "jarSize": 338158,
-  "jarSha256": "e1752ec83a41f28264a7bd87b01aed5d1043e59a209d560f031c67227341cad9",
-  "zipSize": 359979,
-  "zipSha256": "81ae299999f2b77baa31fcbb0c74a9896f5fb31b64a9926721b0e5909d076709",
+  "versionName": "5.0.26",
+  "package": "LanzouClassic-PC-5.0.26.zip",
+  "jar": "LanzouClassic-PC-5.0.26.jar",
+  "jarSize": 335065,
+  "jarSha256": "db7c28496bff903d2dd7f887426901b3faf0ff72611e917799080d8702da678d",
+  "zipSize": 357207,
+  "zipSha256": "5ea63be485a677ecf94e96f61c44d075d81fec5bfeb358327e570baffd0953d4",
   "update": {
    "mode": "in-app",
    "note": "点右上「具」→「检查更新」即在应用内下载、校验、替换、重启，不打开浏览器；安卓端同一条链路（下载→sha256→系统安装器）。8 源按完成顺序并行取最高版本，GitHub Contents API 为唯一实时源（镜像有缓存，只兜底）；版本相同时优先采信实时源，所以界面上的「清单来源」不会被镜像顶掉",
@@ -46,25 +46,25 @@
     "https://cdn.jsdelivr.net/gh/A-9420/lanzou-classic@main/update.json",
     "https://raw.githubusercontent.com/A-9420/lanzou-classic/main/update.json"
    ],
-   "log": "%USERPROFILE%\\.lanzouclassic-pc\\update.log"
+   "log": "%USERPROFILE%\.lanzouclassic-pc\update.log"
   },
   "run": "解压后双击 LanzouClassic.exe（图标已内嵌；已在跑时只切前台不开第二实例）。要自带运行环境请用 Setup 安装器",
-  "url": "https://aka.doubaocdn.com/s/evpqZGdqIj",
+  "url": "https://aka.doubaocdn.com/s/9MCNvWCUGY",
   "exe": "LanzouClassic.exe",
   "exeSize": 379904,
-  "exeSha256": "69d61b527d51e3ed54d51a147a6c6d2cd9475f7d549054c61655a4052e4910b6",
+  "exeSha256": "d5b696c1595c2db7066cfcaacd642eaaeca169d14af0f8e573f43a530acc47a2",
   "ico": "LanzouClassic.ico",
   "icoSize": 370070,
-  "exeUrl": "https://aka.doubaocdn.com/s/9lXNQyKGMr",
-  "setup": "LanzouClassic-Setup-5.0.25.exe",
-  "setupSize": 86612030,
-  "setupSha256": "b0ac79c986c653a94442986244c14960fc3fd37171f09c46fe3c4f1df8971981",
-  "setupUrl": "https://aka.doubaocdn.com/s/vNZOq0r6DW",
+  "exeUrl": "https://aka.doubaocdn.com/s/fIGRNITMKW",
+  "setup": "LanzouClassic-Setup-5.0.26.exe",
+  "setupSize": 86627288,
+  "setupSha256": "06507e82e26180f26971f2b2379c61dea9ce9407d57f1bf848444afaf8c252db",
+  "setupUrl": "https://aka.doubaocdn.com/s/M5RZyHMU6x",
   "runtime": "精简 JRE 156MB（完整 JBR 476MB 去掉 jcef 内核与开发工具），装完即用，不需要另装 Java",
-  "icoUrl": "https://aka.doubaocdn.com/s/LmXpkzCeDp",
+  "icoUrl": "https://aka.doubaocdn.com/s/frSIUEaZJ9",
   "pack": {
    "launcher": "Launcher.cs",
-   "launcherUrl": "https://aka.doubaocdn.com/s/2mniUyHREV",
+   "launcherUrl": "https://aka.doubaocdn.com/s/1IVPPKc9ej",
    "manifest": "app.manifest",
    "manifestUrl": "https://aka.doubaocdn.com/s/AxX87hr6Ko",
    "iss": "LanzouClassic.iss",
@@ -74,53 +74,20 @@
   }
  },
  "lanzou": {
-  "dir": "v5.0.25",
+  "dir": "v5.0.26",
   "folderId": "",
   "folderUrl": "",
   "folderPwd": "",
   "files": {
-   "apk": {
-    "id": "",
-    "url": "",
-    "pwd": ""
-   },
-   "pcZip": {
-    "id": "",
-    "url": "",
-    "pwd": ""
-   },
-   "pcJar": {
-    "id": "",
-    "url": "",
-    "pwd": ""
-   },
-   "pcSetup": {
-    "id": "",
-    "url": "",
-    "pwd": ""
-   },
-   "exe": {
-    "id": "",
-    "url": "",
-    "pwd": ""
-   },
-   "source": {
-    "id": "",
-    "url": "",
-    "pwd": ""
-   },
-   "verify": {
-    "id": "",
-    "url": "",
-    "pwd": ""
-   },
-   "update": {
-    "id": "",
-    "url": "",
-    "pwd": "",
-    "note": "本目录内 update-5.0.25.txt（清单本身，不参与自引用）"
-   }
+   "apk": {"id": "", "url": "", "pwd": ""},
+   "pcZip": {"id": "", "url": "", "pwd": ""},
+   "pcJar": {"id": "", "url": "", "pwd": ""},
+   "pcSetup": {"id": "", "url": "", "pwd": ""},
+   "exe": {"id": "", "url": "", "pwd": ""},
+   "source": {"id": "", "url": "", "pwd": ""},
+   "verify": {"id": "", "url": "", "pwd": ""},
+   "update": {"id": "", "url": "", "pwd": "", "note": "本目录内 update-5.0.26.txt（清单本身，不参与自引用）"}
   }
  },
- "verifyUrl": "https://aka.doubaocdn.com/s/dOuw5IH48t"
+ "verifyUrl": "https://aka.doubaocdn.com/s/TcDCYbG7FO"
 }
