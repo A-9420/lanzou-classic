@@ -75,18 +75,51 @@
  },
  "lanzou": {
   "dir": "v5.0.26",
-  "folderId": "",
-  "folderUrl": "",
-  "folderPwd": "",
+  "folderId": "14690042",
+  "folderUrl": "https://wwbmq.lanzouy.com/b01bk4j2dc",
+  "folderPwd": "a5bh",
   "files": {
-   "apk": {"id": "", "url": "", "pwd": ""},
-   "pcZip": {"id": "", "url": "", "pwd": ""},
-   "pcJar": {"id": "", "url": "", "pwd": ""},
-   "pcSetup": {"id": "", "url": "", "pwd": ""},
-   "exe": {"id": "", "url": "", "pwd": ""},
-   "source": {"id": "", "url": "", "pwd": ""},
-   "verify": {"id": "", "url": "", "pwd": ""},
-   "update": {"id": "", "url": "", "pwd": "", "note": "本目录内 update-5.0.26.txt（清单本身，不参与自引用）"}
+   "apk": {
+    "id": "339856561",
+    "url": "https://wwbmq.lanzouy.com/iyPZa4lb9z0b",
+    "pwd": "8bc6"
+   },
+   "pcZip": {
+    "id": "339856563",
+    "url": "https://wwbmq.lanzouy.com/i18T44lb9z2d",
+    "pwd": "dg0v"
+   },
+   "pcJar": {
+    "id": "339856564",
+    "url": "https://wwbmq.lanzouy.com/iyHKq4lb9z3e",
+    "pwd": "ho63"
+   },
+   "pcSetup": {
+    "id": "339856671",
+    "url": "https://wwbmq.lanzouy.com/iAqVC4lba22b",
+    "pwd": "6dk5"
+   },
+   "exe": {
+    "id": "339856674",
+    "url": "https://wwbmq.lanzouy.com/ifAfD4lba25e",
+    "pwd": "1vxo"
+   },
+   "source": {
+    "id": "339856677",
+    "url": "https://wwbmq.lanzouy.com/ibqK24lba28h",
+    "pwd": "auug"
+   },
+   "verify": {
+    "id": "339856680",
+    "url": "https://wwbmq.lanzouy.com/iSBW84lba2ba",
+    "pwd": "9xx0"
+   },
+   "update": {
+    "id": "339856681",
+    "url": "https://wwbmq.lanzouy.com/iKNQZ4lba2cb",
+    "pwd": "4t0v",
+    "note": "本目录内 update-5.0.26.txt（清单本身，不参与自引用）"
+   }
   }
  },
  "verifyUrl": "https://aka.doubaocdn.com/s/BlVeLc3qPh"
