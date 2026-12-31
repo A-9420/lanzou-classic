@@ -73,10 +73,19 @@
  },
  "lanzou": {
   "dir": "v5.0.31",
-  "folderId": "",
-  "folderUrl": "",
-  "folderPwd": "git1",
-  "files": {}
+  "folderId": "14704995",
+  "folderUrl": "https://wwbmq.lanzouy.com/b01bk4ulqf",
+  "folderPwd": "cx9w",
+  "files": {
+   "apk": {"id": "339975417", "url": "https://wwbmq.lanzouy.com/iKeA74ldtokh", "pwd": "9rq0"},
+   "pcZip": {"id": "339975502", "url": "https://wwbmq.lanzouy.com/iY2pn4ldtqxc", "pwd": "73nj"},
+   "pcJar": {"id": "339975511", "url": "https://wwbmq.lanzouy.com/i5kvB4ldtr6b", "pwd": "8gqz"},
+   "pcSetup": {"id": "339975638", "url": "https://wwbmq.lanzouy.com/imDpi4ldtupi", "pwd": "1874"},
+   "exe": {"id": "339975646", "url": "https://wwbmq.lanzouy.com/iqgAs4ldtuxg", "pwd": "fkmn"},
+   "source": {"id": "339975659", "url": "https://wwbmq.lanzouy.com/iPjtm4ldtvaj", "pwd": "14dc"},
+   "verify": {"id": "339975662", "url": "https://wwbmq.lanzouy.com/iMvMd4ldtvdc", "pwd": "amum"},
+   "update": {"id": "339976723", "url": "https://wwbmq.lanzouy.com/i2xin4lduoud", "pwd": "ejt9", "note": "本目录内 update-5.0.31.txt（清单本身，不参与自引用）"}
+  }
  },
  "verifyUrl": "https://aka.doubaocdn.com/s/WnrIBwbNct"
 }
