@@ -1,41 +1,44 @@
 {
  "app": "蓝奏云经典版",
  "package": "com.vmb.lanzou",
- "versionName": "5.0.27",
- "versionCode": 58,
+ "versionName": "5.0.28",
+ "versionCode": 59,
  "minSdk": 24,
  "targetSdk": 34,
- "size": 291984,
- "sha256": "00caa9b4343c785dcfe26e8032ab87a546e0d8399bdec80e8e3c6167fda0c28d",
+ "size": 296080,
+ "sha256": "1e5d0762ec7be8c4e648f24d12e4ba13fbc329dc5cac44ca2cc2d73073851f92",
  "signerSha256": "961ac9d934239f9f37e7d1e995287f35897bb2eec80c69db42d0ba382441262c",
  "minInstalledVersionCode": 1,
  "changelog": [
-  "5.0.27：维护版，下载链路连接兜底、字节核对与半截文件清理加固，不新增功能，功能与 5.0.26 一致。",
-  "5.0.27（D1-a）：安卓 Http.downloadTo 每个 hop 整段纳入 try/finally 兜底 disconnect，覆盖 openConnection/set*/getResponseCode 抛异常路径，异常路径不再泄漏连接。",
-  "5.0.27（D1-b）：安卓 Http.fetchRange hop 级兜底 disconnect；补分段实收核对 segmentShort(span, got)，服务端提前断开 read 返回 -1 不抛异常时，半截分段不再被当成完成。",
-  "5.0.27（D1-c）：安卓 Http.upload 连接建立与流式模式设置纳入 try/finally，设置阶段抛异常路径也兜底 disconnect。",
-  "5.0.27（D4-a）：电脑版 Update.downloadTo 整段 try/finally 兜底 disconnect，覆盖 getResponseCode 抛异常路径。",
-  "5.0.27（D4-b）：电脑版补 incomplete(total, got) 字节核对（total>0 && got<total 即半截），半截文件不再被当成下载完成。",
-  "5.0.27（D4-c）：电脑版下载中途异常或核对失败时删除已落盘的半截 out 文件，避免更新链路拿到坏包。",
-  "5.0.27（D7）：源码树两份历史 .bak 备份移入 backups/ 保留可还原，源码树 .bak/.orig/~ 残留清零（TD-031）。",
-  "5.0.27：run-tests.sh 合计 PASS=686 失败组=0（基线 673；新增 DlCheckTest 8 条 + Pc502Test 5 条字节核对断言）；smoke 版本一致性、双端断言、UI 像素断言全绿。",
-  "5.0.27：PC exe/便携 zip/Setup 已在打包机 Windows 编译并静默安装自检通过（自带 JRE 起应用、单实例生效）；安卓真机与 PC 图形界面完整走查本轮未实机复核（TD-029）。"
+  "5.0.28：维护版，全工程审计定位的 DEF-528-01~10 十项缺陷一次性收口，不新增功能，功能与 5.0.27 一致。",
+  "5.0.28（DEF-01）：转存链路 saveToDisk 自建 FileInputStream 纳入 try-with-resources 兜底关闭，fd 不再泄漏。",
+  "5.0.28（DEF-02）：离线库去重仅当字段非空才匹配，空串记录不再被误清。",
+  "5.0.28（DEF-03）：文件分享链接 newd/fid 空值兜底，退回已有 new_url，不再拼出 null/ 畸形链接。",
+  "5.0.28（DEF-04）：同名目录取 id 最大者，降低错配到旧目录概率。",
+  "5.0.28（DEF-05）：写盘异常或 renameTo 失败路径统一兜底清理 .tmp，不再残留临时文件。",
+  "5.0.28（DEF-06）：秒传账本改 commit() 同步落盘，进程被杀不再丢最新一条。",
+  "5.0.28（DEF-07）：局域网互传线程池保留引用并在 stop() 显式 shutdownNow，池线程不再残留。",
+  "5.0.28（DEF-08）：目录指纹与 .part 文件名键改 FNV-1a 64 位，避免 32 位 hashCode 碰撞漏重绘/互覆。",
+  "5.0.28（DEF-09）：更新选最新 jar 按版本段数值比较，位数不一致不再误判。",
+  "5.0.28（DEF-10）：路径前缀防护补目录分隔符，/a/bc 不再误判落在 /a/b 内。",
+  "5.0.28：run-tests.sh 合计 PASS=714 失败组=0（基线 686；新增 Lz528Test 14 条 + Pc528Test 14 条）；smoke 双端断言、UI 像素断言全绿。",
+  "5.0.28：PC exe/便携 zip/Setup 已在打包机 Windows 编译并静默安装自检通过（自带 JRE 起应用、单实例生效、旧 jar 已清）；安卓真机与 PC 图形界面完整走查仍受隔离桌面环境限制未实机复核（TD-029）。"
  ],
- "installNote": "安卓安装前请先卸载旧版并清除数据（设置→应用→蓝奏云经典版→卸载并清除数据），再装新包；签名与历版相同，也可直接覆盖。电脑版用 Setup 覆盖安装即可，或解压便携 zip 双击 LanzouClassic.exe（要求机器上已有 Java 17）。本版为维护版：下载链路连接兜底、字节核对与半截文件清理加固，功能与 5.0.26 一致。",
- "url": "https://aka.doubaocdn.com/s/dqfhXnskAB",
+ "installNote": "安卓安装前请先卸载旧版并清除数据（设置→应用→蓝奏云经典版→卸载并清除数据），再装新包；签名与历版相同，也可直接覆盖。电脑版用 Setup 覆盖安装即可，或解压便携 zip 双击 LanzouClassic.exe（要求机器上已有 Java 17）。本版为维护版：全工程审计十项资源/并发/边界缺陷收口，功能与 5.0.27 一致。",
+ "url": "https://aka.doubaocdn.com/s/kwPRYaNtL4",
  "source": {
-  "url": "https://aka.doubaocdn.com/s/tsfr3PVKXn",
-  "size": 501497,
-  "sha256": "2ef2d2334bf82b20a56ccf03b7d92b0a524c2b8816219ef6ff0c528ed513620f"
+  "url": "https://aka.doubaocdn.com/s/2D0u2JnnN8",
+  "size": 511830,
+  "sha256": "2ba7b90267cb0d2f373205e1bb558f5a3246b620077427be22ffe8071d1d7634"
  },
  "pc": {
-  "versionName": "5.0.27",
-  "package": "LanzouClassic-PC-5.0.27.zip",
-  "jar": "LanzouClassic-PC-5.0.27.jar",
-  "jarSize": 335481,
-  "jarSha256": "9df7e8c7d2fd3dbfbfcf350cf210add7a4309ce28dbcfb9dd708645c34e72924",
-  "zipSize": 357745,
-  "zipSha256": "07ad03e8dd28ca38711f35fc83bae9e3bf6fe14bd6e56f3628c4f28598f8c927",
+  "versionName": "5.0.28",
+  "package": "LanzouClassic-PC-5.0.28.zip",
+  "jar": "LanzouClassic-PC-5.0.28.jar",
+  "jarSize": 336457,
+  "jarSha256": "51452206e3eecdc7cb5f537ba667bf628dda7234678c49683a53843aa2a839e1",
+  "zipSize": 358640,
+  "zipSha256": "ba9dcecf498b1e7b394e2214505c5f343400dd45a92f38deb39514cad0c74914",
   "update": {
    "mode": "in-app",
    "note": "点右上「具」→「检查更新」即在应用内下载、校验、替换、重启，不打开浏览器；安卓端同一条链路（下载→sha256→系统安装器）。8 源按完成顺序并行取最高版本，GitHub Contents API 为唯一实时源（镜像有缓存，只兜底）；版本相同时优先采信实时源，所以界面上的「清单来源」不会被镜像顶掉",
@@ -52,17 +55,17 @@
    "log": "%USERPROFILE%\\.lanzouclassic-pc\\update.log"
   },
   "run": "解压后双击 LanzouClassic.exe（图标已内嵌；已在跑时只切前台不开第二实例）。要自带运行环境请用 Setup 安装器",
-  "url": "https://aka.doubaocdn.com/s/D2xUTwDWil",
+  "url": "https://aka.doubaocdn.com/s/EXkrvRsiVS",
   "exe": "LanzouClassic.exe",
   "exeSize": 379904,
-  "exeSha256": "7c46d4253737a46eb6d1ed0bf2c0aea4d61fe5af5f1da9ae1167120d88647c39",
+  "exeSha256": "566bddde3762c235a0a8aa7c1476d228944cebe6ea90e88bfdb5ef439531f3f7",
   "ico": "LanzouClassic.ico",
   "icoSize": 370070,
-  "exeUrl": "https://aka.doubaocdn.com/s/phlOjI4PTL",
-  "setup": "LanzouClassic-Setup-5.0.27.exe",
-  "setupSize": 86621246,
-  "setupSha256": "a54288b223092c28e73ea0caab2188c4397b5cfb455254fc5d825981bade8a08",
-  "setupUrl": "https://aka.doubaocdn.com/s/wrCHx9HCVU",
+  "exeUrl": "https://aka.doubaocdn.com/s/S7YyplTzfz",
+  "setup": "LanzouClassic-Setup-5.0.28.exe",
+  "setupSize": 86626042,
+  "setupSha256": "e36e8c234347600c33a56e7f10eb272179e266e8913922665cc48f9b5a800bd5",
+  "setupUrl": "https://aka.doubaocdn.com/s/MV8pFU1D61",
   "runtime": "精简 JRE 156MB（完整 JBR 476MB 去掉 jcef 内核与开发工具），装完即用，不需要另装 Java",
   "icoUrl": "https://aka.doubaocdn.com/s/frSIUEaZJ9",
   "pack": {
@@ -77,53 +80,53 @@
   }
  },
  "lanzou": {
-  "dir": "v5.0.27",
-  "folderId": "14691374",
-  "folderUrl": "https://wwbmq.lanzouy.com/b01bk4k3de",
-  "folderPwd": "9mys",
+  "dir": "v5.0.28",
+  "folderId": "14692934",
+  "folderUrl": "https://wwbmq.lanzouy.com/b01bk4lape",
+  "folderPwd": "c1jl",
   "files": {
    "apk": {
-    "id": "339863441",
-    "url": "https://wwbmq.lanzouy.com/iun1Y4lbfa4b",
-    "pwd": "5tjc"
+    "id": "339874544",
+    "url": "https://wwbmq.lanzouy.com/imA3y4lbnuje",
+    "pwd": "7qk0"
    },
    "pcZip": {
-    "id": "339863449",
-    "url": "https://wwbmq.lanzouy.com/irq1q4lbfacj",
-    "pwd": "e0g6"
+    "id": "339874546",
+    "url": "https://wwbmq.lanzouy.com/iA7PD4lbnulg",
+    "pwd": "3iek"
    },
    "pcJar": {
-    "id": "339863454",
-    "url": "https://wwbmq.lanzouy.com/itnv74lbfahe",
-    "pwd": "2wiv"
+    "id": "339874548",
+    "url": "https://wwbmq.lanzouy.com/igJlY4lbnuni",
+    "pwd": "1nsq"
    },
    "pcSetup": {
-    "id": "339863606",
-    "url": "https://wwbmq.lanzouy.com/iecr64lbfepg",
-    "pwd": "gq3z"
+    "id": "339874614",
+    "url": "https://wwbmq.lanzouy.com/ivyNK4lbnwhe",
+    "pwd": "cen2"
    },
    "exe": {
-    "id": "339863461",
-    "url": "https://wwbmq.lanzouy.com/iJn8G4lbfaob",
-    "pwd": "1vrc"
+    "id": "339874553",
+    "url": "https://wwbmq.lanzouy.com/iHR5o4lbnusd",
+    "pwd": "cadh"
    },
    "source": {
-    "id": "339863465",
-    "url": "https://wwbmq.lanzouy.com/iOMII4lbfasf",
-    "pwd": "b7tp"
+    "id": "339874557",
+    "url": "https://wwbmq.lanzouy.com/iXBaw4lbnuwh",
+    "pwd": "gbsj"
    },
    "verify": {
-    "id": "339863469",
-    "url": "https://wwbmq.lanzouy.com/ifJ4w4lbfawj",
-    "pwd": "69ru"
+    "id": "339874731",
+    "url": "https://wwbmq.lanzouy.com/iHChf4lbnzqb",
+    "pwd": "5ke5"
    },
    "update": {
-    "id": "339863886",
-    "url": "https://wwbmq.lanzouy.com/i3u054lbfmhg",
-    "pwd": "6xer",
-    "note": "本目录内 update-5.0.27.txt（清单本身，不参与自引用）"
+    "id": "339874734",
+    "url": "https://wwbmq.lanzouy.com/iYLqf4lbnzte",
+    "pwd": "f1eu",
+    "note": "本目录内 update-5.0.28.txt（清单本身，不参与自引用）"
    }
   }
  },
- "verifyUrl": "https://aka.doubaocdn.com/s/xWyCXPgYJz"
+ "verifyUrl": "https://aka.doubaocdn.com/s/Fx2yAtvwT3"
 }
