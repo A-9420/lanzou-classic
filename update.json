@@ -45,7 +45,7 @@
     "https://cdn.jsdelivr.net/gh/A-9420/lanzou-classic@main/update.json",
     "https://raw.githubusercontent.com/A-9420/lanzou-classic/main/update.json"
    ],
-   "log": "%USERPROFILE%\.lanzouclassic-pc\update.log"
+   "log": "%USERPROFILE%\\.lanzouclassic-pc\\update.log"
   },
   "run": "解压后双击 LanzouClassic.exe（图标已内嵌；已在跑时只切前台不开第二实例）。要自带运行环境请用 Setup 安装器",
   "url": "https://aka.doubaocdn.com/s/X5scGJFCLU",
