@@ -6,7 +6,7 @@
  "minSdk": 24,
  "targetSdk": 34,
  "size": 291984,
- "sha256": "cc45e2465d0ba907e22a3414f94a97c08b89dfd8ec86d4cfda11840df",
+ "sha256": "cc45e2465d0ba907e22a3414f94a97c08b89dfd8ec86d4cf8ca24cfda11840df",
  "signerSha256": "961ac9d934239f9f37e7d1e995287f35897bb2eec80c69db42d0ba382441262c",
  "minInstalledVersionCode": 1,
  "changelog": [
