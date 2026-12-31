@@ -19,9 +19,9 @@
  "installNote": "安卓安装前请先卸载旧版并清除数据（设置→应用→蓝奏云经典版→卸载并清除数据），再装新包；签名与历版相同，也可直接覆盖。电脑版用 Setup 覆盖安装即可，或解压便携 zip 双击 LanzouClassic.exe（便携包要求机器上已有 Java 17）。本版为维护版：收口两处异常路径资源释放与退出登录线程收口，功能与 5.0.30 一致。",
  "url": "https://aka.doubaocdn.com/s/qV1Mamlavc",
  "source": {
-  "url": "https://aka.doubaocdn.com/s/2cp4KF4nd3",
-  "size": 508707,
-  "sha256": "41c9e912b7a20a7c65d1397553c2da5002e7947127e44ad025c1ec2da7841706"
+  "url": "https://aka.doubaocdn.com/s/xjojJs07cJ",
+  "size": 532212,
+  "sha256": "c8511a781fea874311137d3b49d0bbb33a980ccf5dfb43d2c734c5a4ebd27960"
  },
  "pc": {
   "versionName": "5.0.31",
@@ -78,5 +78,5 @@
   "folderPwd": "git1",
   "files": {}
  },
- "verifyUrl": "https://aka.doubaocdn.com/s/4nWUSl9RpJ"
+ "verifyUrl": "https://aka.doubaocdn.com/s/WnrIBwbNct"
 }
