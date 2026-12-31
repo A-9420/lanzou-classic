@@ -1,38 +1,41 @@
 {
  "app": "蓝奏云经典版",
  "package": "com.vmb.lanzou",
- "versionName": "5.0.26",
- "versionCode": 57,
+ "versionName": "5.0.27",
+ "versionCode": 58,
  "minSdk": 24,
  "targetSdk": 34,
  "size": 291984,
- "sha256": "cc45e2465d0ba907e22a3414f94a97c08b89dfd8ec86d4cf8ca24cfda11840df",
+ "sha256": "00caa9b4343c785dcfe26e8032ab87a546e0d8399bdec80e8e3c6167fda0c28d",
  "signerSha256": "961ac9d934239f9f37e7d1e995287f35897bb2eec80c69db42d0ba382441262c",
  "minInstalledVersionCode": 1,
  "changelog": [
-  "5.0.26：维护版，清理电脑版死代码双份实现 + 连接/流异常路径释放加固，不新增功能，功能与 5.0.25 一致。",
-  "5.0.26（A1）：删除 MainFrame 内一段从 Update 复制、对外零调用的静态工具方法副本（下载/校验/解压/JSON 取值/版本比较等 11 个）连同 DlProgress 接口；更新链路统一走 Update 类，消除两份副本与约 180 行死代码。",
-  "5.0.26（B1）：Http.requestInner 每个 hop 连接改 try/finally 兜底 disconnect，覆盖 getOutputStream/write/getResponseCode 抛异常路径，异常路径不再泄漏连接。",
-  "5.0.26（B2）：Http.downloadTo 主循环 InputStream 与连接改 try/finally 释放，覆盖 read/sink.write/flush 抛异常路径。",
-  "5.0.26（C1）：CacheStore/CrashLog/DownloadStore 读写流改 try-with-resources；TransferCenter 分段写 fos 移入 finally 关闭，closeQuietly 补 null 判空，本地落盘异常路径不再泄漏文件流。",
-  "5.0.26：run-tests.sh 合计 PASS=673 失败组=0（基线 673，本轮无可直测纯逻辑新判据）；smoke 版本一致性、双端断言、UI 像素断言全绿。",
-  "5.0.26：PC exe/便携 zip/Setup 已在打包机 Windows 编译并静默安装自检通过（自带 JRE 起应用、单实例生效）；安卓真机与 PC 图形界面完整走查本轮未实机复核（TD-029）。"
+  "5.0.27：维护版，下载链路连接兜底、字节核对与半截文件清理加固，不新增功能，功能与 5.0.26 一致。",
+  "5.0.27（D1-a）：安卓 Http.downloadTo 每个 hop 整段纳入 try/finally 兜底 disconnect，覆盖 openConnection/set*/getResponseCode 抛异常路径，异常路径不再泄漏连接。",
+  "5.0.27（D1-b）：安卓 Http.fetchRange hop 级兜底 disconnect；补分段实收核对 segmentShort(span, got)，服务端提前断开 read 返回 -1 不抛异常时，半截分段不再被当成完成。",
+  "5.0.27（D1-c）：安卓 Http.upload 连接建立与流式模式设置纳入 try/finally，设置阶段抛异常路径也兜底 disconnect。",
+  "5.0.27（D4-a）：电脑版 Update.downloadTo 整段 try/finally 兜底 disconnect，覆盖 getResponseCode 抛异常路径。",
+  "5.0.27（D4-b）：电脑版补 incomplete(total, got) 字节核对（total>0 && got<total 即半截），半截文件不再被当成下载完成。",
+  "5.0.27（D4-c）：电脑版下载中途异常或核对失败时删除已落盘的半截 out 文件，避免更新链路拿到坏包。",
+  "5.0.27（D7）：源码树两份历史 .bak 备份移入 backups/ 保留可还原，源码树 .bak/.orig/~ 残留清零（TD-031）。",
+  "5.0.27：run-tests.sh 合计 PASS=686 失败组=0（基线 673；新增 DlCheckTest 8 条 + Pc502Test 5 条字节核对断言）；smoke 版本一致性、双端断言、UI 像素断言全绿。",
+  "5.0.27：PC exe/便携 zip/Setup 已在打包机 Windows 编译并静默安装自检通过（自带 JRE 起应用、单实例生效）；安卓真机与 PC 图形界面完整走查本轮未实机复核（TD-029）。"
  ],
- "installNote": "安卓安装前请先卸载旧版并清除数据（设置→应用→蓝奏云经典版→卸载并清除数据），再装新包；签名与历版相同，也可直接覆盖。电脑版用 Setup 覆盖安装即可，或解压便携 zip 双击 LanzouClassic.exe（要求机器上已有 Java 17）。本版为维护版：清理 PC 死代码双份实现，连接与本地流异常路径兜底释放，功能与 5.0.25 一致。",
- "url": "https://aka.doubaocdn.com/s/CQc2tmVRUw",
+ "installNote": "安卓安装前请先卸载旧版并清除数据（设置→应用→蓝奏云经典版→卸载并清除数据），再装新包；签名与历版相同，也可直接覆盖。电脑版用 Setup 覆盖安装即可，或解压便携 zip 双击 LanzouClassic.exe（要求机器上已有 Java 17）。本版为维护版：下载链路连接兜底、字节核对与半截文件清理加固，功能与 5.0.26 一致。",
+ "url": "https://aka.doubaocdn.com/s/dqfhXnskAB",
  "source": {
-  "url": "https://aka.doubaocdn.com/s/CThxwEbLYi",
-  "size": 499343,
-  "sha256": "0d71c303236e01d7f97c5e655232d8f9fb7b1c22e6fe5504aec1ef175a3ec31b"
+  "url": "https://aka.doubaocdn.com/s/tsfr3PVKXn",
+  "size": 501497,
+  "sha256": "2ef2d2334bf82b20a56ccf03b7d92b0a524c2b8816219ef6ff0c528ed513620f"
  },
  "pc": {
-  "versionName": "5.0.26",
-  "package": "LanzouClassic-PC-5.0.26.zip",
-  "jar": "LanzouClassic-PC-5.0.26.jar",
-  "jarSize": 335065,
-  "jarSha256": "db7c28496bff903d2dd7f887426901b3faf0ff72611e917799080d8702da678d",
-  "zipSize": 357207,
-  "zipSha256": "5ea63be485a677ecf94e96f61c44d075d81fec5bfeb358327e570baffd0953d4",
+  "versionName": "5.0.27",
+  "package": "LanzouClassic-PC-5.0.27.zip",
+  "jar": "LanzouClassic-PC-5.0.27.jar",
+  "jarSize": 335481,
+  "jarSha256": "9df7e8c7d2fd3dbfbfcf350cf210add7a4309ce28dbcfb9dd708645c34e72924",
+  "zipSize": 357745,
+  "zipSha256": "07ad03e8dd28ca38711f35fc83bae9e3bf6fe14bd6e56f3628c4f28598f8c927",
   "update": {
    "mode": "in-app",
    "note": "点右上「具」→「检查更新」即在应用内下载、校验、替换、重启，不打开浏览器；安卓端同一条链路（下载→sha256→系统安装器）。8 源按完成顺序并行取最高版本，GitHub Contents API 为唯一实时源（镜像有缓存，只兜底）；版本相同时优先采信实时源，所以界面上的「清单来源」不会被镜像顶掉",
@@ -49,22 +52,22 @@
    "log": "%USERPROFILE%\\.lanzouclassic-pc\\update.log"
   },
   "run": "解压后双击 LanzouClassic.exe（图标已内嵌；已在跑时只切前台不开第二实例）。要自带运行环境请用 Setup 安装器",
-  "url": "https://aka.doubaocdn.com/s/9MCNvWCUGY",
+  "url": "https://aka.doubaocdn.com/s/D2xUTwDWil",
   "exe": "LanzouClassic.exe",
   "exeSize": 379904,
-  "exeSha256": "d5b696c1595c2db7066cfcaacd642eaaeca169d14af0f8e573f43a530acc47a2",
+  "exeSha256": "7c46d4253737a46eb6d1ed0bf2c0aea4d61fe5af5f1da9ae1167120d88647c39",
   "ico": "LanzouClassic.ico",
   "icoSize": 370070,
-  "exeUrl": "https://aka.doubaocdn.com/s/fIGRNITMKW",
-  "setup": "LanzouClassic-Setup-5.0.26.exe",
-  "setupSize": 86627288,
-  "setupSha256": "06507e82e26180f26971f2b2379c61dea9ce9407d57f1bf848444afaf8c252db",
-  "setupUrl": "https://aka.doubaocdn.com/s/M5RZyHMU6x",
+  "exeUrl": "https://aka.doubaocdn.com/s/phlOjI4PTL",
+  "setup": "LanzouClassic-Setup-5.0.27.exe",
+  "setupSize": 86621246,
+  "setupSha256": "a54288b223092c28e73ea0caab2188c4397b5cfb455254fc5d825981bade8a08",
+  "setupUrl": "https://aka.doubaocdn.com/s/wrCHx9HCVU",
   "runtime": "精简 JRE 156MB（完整 JBR 476MB 去掉 jcef 内核与开发工具），装完即用，不需要另装 Java",
   "icoUrl": "https://aka.doubaocdn.com/s/frSIUEaZJ9",
   "pack": {
    "launcher": "Launcher.cs",
-   "launcherUrl": "https://aka.doubaocdn.com/s/1IVPPKc9ej",
+   "launcherUrl": "https://aka.doubaocdn.com/s/UyirhLiY0U",
    "manifest": "app.manifest",
    "manifestUrl": "https://aka.doubaocdn.com/s/AxX87hr6Ko",
    "iss": "LanzouClassic.iss",
@@ -74,53 +77,20 @@
   }
  },
  "lanzou": {
-  "dir": "v5.0.26",
-  "folderId": "14690042",
-  "folderUrl": "https://wwbmq.lanzouy.com/b01bk4j2dc",
-  "folderPwd": "a5bh",
+  "dir": "v5.0.27",
+  "folderId": "",
+  "folderUrl": "",
+  "folderPwd": "",
   "files": {
-   "apk": {
-    "id": "339856561",
-    "url": "https://wwbmq.lanzouy.com/iyPZa4lb9z0b",
-    "pwd": "8bc6"
-   },
-   "pcZip": {
-    "id": "339856563",
-    "url": "https://wwbmq.lanzouy.com/i18T44lb9z2d",
-    "pwd": "dg0v"
-   },
-   "pcJar": {
-    "id": "339856564",
-    "url": "https://wwbmq.lanzouy.com/iyHKq4lb9z3e",
-    "pwd": "ho63"
-   },
-   "pcSetup": {
-    "id": "339856671",
-    "url": "https://wwbmq.lanzouy.com/iAqVC4lba22b",
-    "pwd": "6dk5"
-   },
-   "exe": {
-    "id": "339856674",
-    "url": "https://wwbmq.lanzouy.com/ifAfD4lba25e",
-    "pwd": "1vxo"
-   },
-   "source": {
-    "id": "339856677",
-    "url": "https://wwbmq.lanzouy.com/ibqK24lba28h",
-    "pwd": "auug"
-   },
-   "verify": {
-    "id": "339856680",
-    "url": "https://wwbmq.lanzouy.com/iSBW84lba2ba",
-    "pwd": "9xx0"
-   },
-   "update": {
-    "id": "339857266",
-    "url": "https://wwbmq.lanzouy.com/iPzFt4lbailg",
-    "pwd": "e1bs",
-    "note": "本目录内 update-5.0.26.txt（清单本身，不参与自引用）"
-   }
+   "apk": {"id": "", "url": "", "pwd": ""},
+   "pcZip": {"id": "", "url": "", "pwd": ""},
+   "pcJar": {"id": "", "url": "", "pwd": ""},
+   "pcSetup": {"id": "", "url": "", "pwd": ""},
+   "exe": {"id": "", "url": "", "pwd": ""},
+   "source": {"id": "", "url": "", "pwd": ""},
+   "verify": {"id": "", "url": "", "pwd": ""},
+   "update": {"id": "", "url": "", "pwd": "", "note": "本目录内 update-5.0.27.txt（清单本身，不参与自引用）"}
   }
  },
- "verifyUrl": "https://aka.doubaocdn.com/s/BlVeLc3qPh"
+ "verifyUrl": "https://aka.doubaocdn.com/s/NhgvFDCQe1"
 }
